@@ -16,7 +16,7 @@
         <label>Dealer Audit</label>
         <live_feed_enabled>false</live_feed_enabled>
         <name>x_312586_automot_0_audit</name>
-        <number_ref display_value="">34e8e72f7f8147b2a01e08b0c6c8f59d</number_ref>
+        <number_ref display_value="DAU">34e8e72f7f8147b2a01e08b0c6c8f59d</number_ref>
         <provider_class/>
         <read_access>true</read_access>
         <scriptable_table>false</scriptable_table>

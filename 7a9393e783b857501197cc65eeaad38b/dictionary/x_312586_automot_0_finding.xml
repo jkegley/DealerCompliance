@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="665851e1ad56458da450776ae089d170" label="Audit Finding" name="x_312586_automot_0_finding" type="collection">
+        <element label="Dealer" mandatory="true" name="dealer" reference="x_312586_automot_0_dealer" type="reference"/>
+        <element label="Due Date" name="due_date" type="glide_date"/>
+        <element label="Assignment Group" name="assignment_group" reference="sys_user_group" type="reference"/>
+        <element default="open" label="State" name="state" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Closed - False Positive" sequence="7" value="closed_false_positive"/>
+                <element inactive_on_update="false" label="Closed - Risk Accepted" sequence="6" value="closed_accepted"/>
+                <element inactive_on_update="false" label="In Remediation" sequence="3" value="in_remediation"/>
+                <element inactive_on_update="false" label="Closed - Resolved" sequence="5" value="closed_resolved"/>
+                <element inactive_on_update="false" label="Open" sequence="1" value="open"/>
+                <element inactive_on_update="false" label="Pending Verification" sequence="4" value="pending_verification"/>
+                <element inactive_on_update="false" label="Remediation Plan Required" sequence="2" value="remediation_plan"/>
+            </choice>
+        </element>
+        <element label="Assigned To" name="assigned_to" reference="sys_user" type="reference"/>
+        <element default="medium" label="Severity" name="severity" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Critical" sequence="1" value="critical"/>
+                <element inactive_on_update="false" label="Medium" sequence="3" value="medium"/>
+                <element inactive_on_update="false" label="Low" sequence="4" value="low"/>
+                <element inactive_on_update="false" label="High" sequence="2" value="high"/>
+            </choice>
+        </element>
+        <element label="Closed Date" name="closed_date" read_only="true" read_only_option="instance_configured" type="glide_date_time"/>
+        <element label="Short Description" mandatory="true" max_length="160" name="title" type="string"/>
+        <element label="Remediation Notes" name="remediation_notes" type="journal_input"/>
+        <element label="Category" name="category" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Finance &amp; Insurance" sequence="2" value="finance_insurance"/>
+                <element inactive_on_update="false" label="Sales Practices" sequence="1" value="sales_practices"/>
+                <element inactive_on_update="false" label="Data Privacy" sequence="7" value="data_privacy"/>
+                <element inactive_on_update="false" label="Service Quality" sequence="4" value="service_quality"/>
+                <element inactive_on_update="false" label="General Compliance" sequence="10" value="general"/>
+                <element inactive_on_update="false" label="Safety &amp; Recall" sequence="8" value="safety_recall"/>
+                <element inactive_on_update="false" label="Advertising &amp; Marketing" sequence="6" value="advertising"/>
+                <element inactive_on_update="false" label="Warranty Claims" sequence="3" value="warranty_claims"/>
+                <element inactive_on_update="false" label="Facility Standards" sequence="9" value="facility"/>
+                <element inactive_on_update="false" label="Inventory &amp; Floor Plan" sequence="5" value="inventory"/>
+            </choice>
+        </element>
+        <element label="Repeat Finding" name="repeat_finding" type="boolean"/>
+        <element label="Response" name="response" reference="x_312586_automot_0_response" type="reference"/>
+        <element label="Identified Date" name="identified_date" type="glide_date"/>
+        <element label="Audit" name="audit" reference="x_312586_automot_0_audit" type="reference"/>
+        <element default="javascript:global.getNextObjNumberPadded();" display="true" label="Number" max_length="40" name="number" read_only="true" read_only_option="instance_configured" type="string"/>
+        <element label="Verified By" name="verified_by" reference="sys_user" type="reference"/>
+        <element label="Description" mandatory="true" max_length="4000" name="description" type="multi_two_lines"/>
+        <element label="Days Open" name="days_open" read_only="true" read_only_option="instance_configured" type="integer"/>
+        <element label="Remediation Plan" max_length="4000" name="remediation_plan" type="multi_two_lines"/>
+        <index name="index">
+            <element name="assigned_to"/>
+        </index>
+        <index name="index2">
+            <element name="assignment_group"/>
+        </index>
+        <index name="index3">
+            <element name="audit"/>
+        </index>
+        <index name="index4">
+            <element name="dealer"/>
+        </index>
+        <index name="index5">
+            <element name="response"/>
+        </index>
+        <index name="index6">
+            <element name="verified_by"/>
+        </index>
+    </element>
+</database>

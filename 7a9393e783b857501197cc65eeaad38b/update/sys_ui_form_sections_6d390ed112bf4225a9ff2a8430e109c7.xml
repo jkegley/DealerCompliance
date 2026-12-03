@@ -3,16 +3,16 @@
         <sys_ui_form_section action="INSERT_OR_UPDATE">
             <position>0</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:11</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:08</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
             <sys_id>f6b46794cf0a4f0c8a4fa18b3af66eb9</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_overrides/>
             <sys_ui_form display_value="x_312586_automot_0_audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">6d390ed112bf4225a9ff2a8430e109c7</sys_ui_form>
-            <sys_ui_section display_value="">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
+            <sys_ui_section caption="Dealer Audit" display_value="Dealer Audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:11</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:08</sys_updated_on>
         </sys_ui_form_section>
         <sys_ui_form action="INSERT_OR_UPDATE">
             <name>x_312586_automot_0_audit</name>

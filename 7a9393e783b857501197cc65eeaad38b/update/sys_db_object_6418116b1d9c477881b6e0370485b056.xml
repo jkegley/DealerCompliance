@@ -16,7 +16,7 @@
         <label>Dealer</label>
         <live_feed_enabled>false</live_feed_enabled>
         <name>x_312586_automot_0_dealer</name>
-        <number_ref display_value="">1086ed51e1344f81b58ca88a00e41696</number_ref>
+        <number_ref display_value="DLR">1086ed51e1344f81b58ca88a00e41696</number_ref>
         <provider_class/>
         <read_access>true</read_access>
         <scriptable_table>false</scriptable_table>

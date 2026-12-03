@@ -1,80 +1,76 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update>
-    <sys_choice action="INSERT_OR_UPDATE" field="trend" table="x_312586_automot_0_metric" version="3">
+    <sys_choice action="INSERT_OR_UPDATE" field="source" table="x_312586_automot_0_metric" version="3">
         <sys_choice_set action="INSERT_OR_UPDATE">
-            <element>trend</element>
+            <element>source</element>
             <name>x_312586_automot_0_metric</name>
             <sys_class_name>sys_choice_set</sys_class_name>
             <sys_created_by>admin</sys_created_by>
             <sys_created_on>2026-12-03 05:22:04</sys_created_on>
-            <sys_id>cbb9a3f3efeb4d33bdcff9a49d95296e</sys_id>
             <sys_mod_count>0</sys_mod_count>
-            <sys_name>trend</sys_name>
+            <sys_name>source</sys_name>
             <sys_package display_value="Automotive Dealer Audit and Monitoring" source="x_312586_automot_0">7a9393e783b857501197cc65eeaad38b</sys_package>
             <sys_policy/>
             <sys_scope display_value="Automotive Dealer Audit and Monitoring">7a9393e783b857501197cc65eeaad38b</sys_scope>
-            <sys_update_name>sys_choice_x_312586_automot_0_metric_trend</sys_update_name>
+            <sys_update_name>sys_choice_x_312586_automot_0_metric_source</sys_update_name>
             <sys_updated_by>admin</sys_updated_by>
             <sys_updated_on>2026-12-03 05:22:04</sys_updated_on>
         </sys_choice_set>
         <sys_choice action="INSERT_OR_UPDATE">
             <dependent_value/>
-            <element>trend</element>
+            <element>source</element>
             <hint/>
             <inactive>false</inactive>
-            <label>Improving</label>
+            <label>Audit</label>
             <language>en</language>
             <name>x_312586_automot_0_metric</name>
             <sequence>1</sequence>
             <synonyms/>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:04</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:04</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>3a27a12064334381a7d980aba47d6c2d</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:04</sys_updated_on>
-            <value>improving</value>
+            <sys_updated_on>2026-12-03 05:59:04</sys_updated_on>
+            <value>audit</value>
         </sys_choice>
         <sys_choice action="INSERT_OR_UPDATE">
             <dependent_value/>
-            <element>trend</element>
+            <element>source</element>
             <hint/>
             <inactive>false</inactive>
-            <label>Stable</label>
+            <label>Manual Entry</label>
             <language>en</language>
             <name>x_312586_automot_0_metric</name>
             <sequence>2</sequence>
             <synonyms/>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:04</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:04</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>5a5427108c8748519b3830b0fe2eaaf7</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:04</sys_updated_on>
-            <value>stable</value>
+            <sys_updated_on>2026-12-03 05:59:04</sys_updated_on>
+            <value>manual</value>
         </sys_choice>
         <sys_choice action="INSERT_OR_UPDATE">
             <dependent_value/>
-            <element>trend</element>
+            <element>source</element>
             <hint/>
             <inactive>false</inactive>
-            <label>Declining</label>
+            <label>Integration</label>
             <language>en</language>
             <name>x_312586_automot_0_metric</name>
             <sequence>3</sequence>
             <synonyms/>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:04</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:04</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>0774a5aeb1bf45fab31e5ee8f1366a97</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:04</sys_updated_on>
-            <value>declining</value>
+            <sys_updated_on>2026-12-03 05:59:04</sys_updated_on>
+            <value>integration</value>
         </sys_choice>
     </sys_choice>
 </record_update>

@@ -48,7 +48,6 @@
         <sys_class_name>sys_dictionary</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-03 05:21:43</sys_created_on>
-        <sys_id>016d7a73e87e41df9345b00154c5534a</sys_id>
         <sys_name>Risk Tier</sys_name>
         <sys_package display_value="Automotive Dealer Audit and Monitoring" source="x_312586_automot_0">7a9393e783b857501197cc65eeaad38b</sys_package>
         <sys_policy/>

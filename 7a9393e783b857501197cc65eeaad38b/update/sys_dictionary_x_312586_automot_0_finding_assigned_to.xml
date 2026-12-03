@@ -48,7 +48,6 @@
         <sys_class_name>sys_dictionary</sys_class_name>
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-03 05:21:44</sys_created_on>
-        <sys_id>42ec10022a914d6f91976d9432217863</sys_id>
         <sys_name>Assigned To</sys_name>
         <sys_package display_value="Automotive Dealer Audit and Monitoring" source="x_312586_automot_0">7a9393e783b857501197cc65eeaad38b</sys_package>
         <sys_policy/>

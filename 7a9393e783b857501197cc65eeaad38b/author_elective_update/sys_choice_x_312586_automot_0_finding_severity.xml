@@ -6,7 +6,6 @@
             <sys_class_name>sys_choice_set</sys_class_name>
             <sys_created_by>admin</sys_created_by>
             <sys_created_on>2026-12-03 05:22:04</sys_created_on>
-            <sys_id>8b58374cef844c5da3e91e415e8f7574</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_name>severity</sys_name>
             <sys_package display_value="Automotive Dealer Audit and Monitoring" source="x_312586_automot_0">7a9393e783b857501197cc65eeaad38b</sys_package>
@@ -27,13 +26,12 @@
             <sequence>1</sequence>
             <synonyms/>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:04</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:03</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>2f166f8b035145968cfd72b2fb63ab9e</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:04</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:03</sys_updated_on>
             <value>critical</value>
         </sys_choice>
         <sys_choice action="INSERT_OR_UPDATE">
@@ -47,13 +45,12 @@
             <sequence>2</sequence>
             <synonyms/>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:04</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:03</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>be4a7ed508b74bb69a4e03459d5e0d1c</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:04</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:03</sys_updated_on>
             <value>high</value>
         </sys_choice>
         <sys_choice action="INSERT_OR_UPDATE">
@@ -67,13 +64,12 @@
             <sequence>3</sequence>
             <synonyms/>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:04</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:03</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>2ff66b9cae7b427e8f1a991e097e4b4e</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:04</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:03</sys_updated_on>
             <value>medium</value>
         </sys_choice>
         <sys_choice action="INSERT_OR_UPDATE">
@@ -87,13 +83,12 @@
             <sequence>4</sequence>
             <synonyms/>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:04</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:03</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>76d5ec1796884768aefe852f25f30672</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:04</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:03</sys_updated_on>
             <value>low</value>
         </sys_choice>
     </sys_choice>

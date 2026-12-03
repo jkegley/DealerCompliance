@@ -16,7 +16,7 @@
         <label>Audit Finding</label>
         <live_feed_enabled>false</live_feed_enabled>
         <name>x_312586_automot_0_finding</name>
-        <number_ref display_value="">9119f13abd744fb59d02d7bec14e7d9a</number_ref>
+        <number_ref display_value="DFN">9119f13abd744fb59d02d7bec14e7d9a</number_ref>
         <provider_class/>
         <read_access>true</read_access>
         <scriptable_table>false</scriptable_table>

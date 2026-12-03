@@ -1,100 +1,114 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update>
-    <sys_choice action="INSERT_OR_UPDATE" field="status" table="x_312586_automot_0_dealer" version="3">
+    <sys_choice action="INSERT_OR_UPDATE" field="audit_type" table="x_312586_automot_0_audit" version="3">
         <sys_choice_set action="INSERT_OR_UPDATE">
-            <element>status</element>
-            <name>x_312586_automot_0_dealer</name>
+            <element>audit_type</element>
+            <name>x_312586_automot_0_audit</name>
             <sys_class_name>sys_choice_set</sys_class_name>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:03</sys_created_on>
-            <sys_id>f54bbe4943d34d18a1189829d4b49474</sys_id>
+            <sys_created_on>2026-12-03 05:22:02</sys_created_on>
             <sys_mod_count>0</sys_mod_count>
-            <sys_name>status</sys_name>
+            <sys_name>audit_type</sys_name>
             <sys_package display_value="Automotive Dealer Audit and Monitoring" source="x_312586_automot_0">7a9393e783b857501197cc65eeaad38b</sys_package>
             <sys_policy/>
             <sys_scope display_value="Automotive Dealer Audit and Monitoring">7a9393e783b857501197cc65eeaad38b</sys_scope>
-            <sys_update_name>sys_choice_x_312586_automot_0_dealer_status</sys_update_name>
+            <sys_update_name>sys_choice_x_312586_automot_0_audit_audit_type</sys_update_name>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:03</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:22:02</sys_updated_on>
         </sys_choice_set>
         <sys_choice action="INSERT_OR_UPDATE">
             <dependent_value/>
-            <element>status</element>
+            <element>audit_type</element>
             <hint/>
             <inactive>false</inactive>
-            <label>Prospect</label>
+            <label>Scheduled</label>
             <language>en</language>
-            <name>x_312586_automot_0_dealer</name>
+            <name>x_312586_automot_0_audit</name>
             <sequence>1</sequence>
             <synonyms/>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:03</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:02</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>33ba07ff0a3146a78c0d1dbfb13d1259</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:03</sys_updated_on>
-            <value>prospect</value>
+            <sys_updated_on>2026-12-03 05:59:02</sys_updated_on>
+            <value>scheduled</value>
         </sys_choice>
         <sys_choice action="INSERT_OR_UPDATE">
             <dependent_value/>
-            <element>status</element>
+            <element>audit_type</element>
             <hint/>
             <inactive>false</inactive>
-            <label>Active</label>
+            <label>Annual Review</label>
             <language>en</language>
-            <name>x_312586_automot_0_dealer</name>
+            <name>x_312586_automot_0_audit</name>
             <sequence>2</sequence>
             <synonyms/>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:03</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:02</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>88231034699b4781ab325999fa01ecf9</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:03</sys_updated_on>
-            <value>active</value>
+            <sys_updated_on>2026-12-03 05:59:02</sys_updated_on>
+            <value>annual_review</value>
         </sys_choice>
         <sys_choice action="INSERT_OR_UPDATE">
             <dependent_value/>
-            <element>status</element>
+            <element>audit_type</element>
             <hint/>
             <inactive>false</inactive>
-            <label>Suspended</label>
+            <label>Follow-up</label>
             <language>en</language>
-            <name>x_312586_automot_0_dealer</name>
+            <name>x_312586_automot_0_audit</name>
             <sequence>3</sequence>
             <synonyms/>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:03</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:02</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>d90e240cf60a41c889231713f7114d50</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:03</sys_updated_on>
-            <value>suspended</value>
+            <sys_updated_on>2026-12-03 05:59:02</sys_updated_on>
+            <value>follow_up</value>
         </sys_choice>
         <sys_choice action="INSERT_OR_UPDATE">
             <dependent_value/>
-            <element>status</element>
+            <element>audit_type</element>
             <hint/>
             <inactive>false</inactive>
-            <label>Terminated</label>
+            <label>For Cause</label>
             <language>en</language>
-            <name>x_312586_automot_0_dealer</name>
+            <name>x_312586_automot_0_audit</name>
             <sequence>4</sequence>
             <synonyms/>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:03</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:02</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>76ed091df98d4fbfb3f7189c66266a9b</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:03</sys_updated_on>
-            <value>terminated</value>
+            <sys_updated_on>2026-12-03 05:59:02</sys_updated_on>
+            <value>for_cause</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>audit_type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Self Assessment</label>
+            <language>en</language>
+            <name>x_312586_automot_0_audit</name>
+            <sequence>5</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:59:02</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:59:02</sys_updated_on>
+            <value>self_assessment</value>
         </sys_choice>
     </sys_choice>
 </record_update>

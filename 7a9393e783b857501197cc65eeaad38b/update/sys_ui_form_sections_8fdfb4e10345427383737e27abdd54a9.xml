@@ -3,16 +3,16 @@
         <sys_ui_form_section action="INSERT_OR_UPDATE">
             <position>0</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:11</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:08</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
             <sys_id>8610a50ea6b744eaab4b36ae6e772805</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_overrides/>
             <sys_ui_form display_value="x_312586_automot_0_dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">8fdfb4e10345427383737e27abdd54a9</sys_ui_form>
-            <sys_ui_section display_value="">0228c69304e44080b1b7898b248797f3</sys_ui_section>
+            <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:11</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:08</sys_updated_on>
         </sys_ui_form_section>
         <sys_ui_form action="INSERT_OR_UPDATE">
             <name>x_312586_automot_0_dealer</name>

@@ -1,100 +1,114 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update>
-    <sys_choice action="INSERT_OR_UPDATE" field="answer" table="x_312586_automot_0_response" version="3">
+    <sys_choice action="INSERT_OR_UPDATE" field="status" table="x_312586_automot_0_license" version="3">
         <sys_choice_set action="INSERT_OR_UPDATE">
-            <element>answer</element>
-            <name>x_312586_automot_0_response</name>
+            <element>status</element>
+            <name>x_312586_automot_0_license</name>
             <sys_class_name>sys_choice_set</sys_class_name>
             <sys_created_by>admin</sys_created_by>
             <sys_created_on>2026-12-03 05:22:04</sys_created_on>
-            <sys_id>93461df5403e40e2852334a84a79b0d7</sys_id>
             <sys_mod_count>0</sys_mod_count>
-            <sys_name>answer</sys_name>
+            <sys_name>status</sys_name>
             <sys_package display_value="Automotive Dealer Audit and Monitoring" source="x_312586_automot_0">7a9393e783b857501197cc65eeaad38b</sys_package>
             <sys_policy/>
             <sys_scope display_value="Automotive Dealer Audit and Monitoring">7a9393e783b857501197cc65eeaad38b</sys_scope>
-            <sys_update_name>sys_choice_x_312586_automot_0_response_answer</sys_update_name>
+            <sys_update_name>sys_choice_x_312586_automot_0_license_status</sys_update_name>
             <sys_updated_by>admin</sys_updated_by>
             <sys_updated_on>2026-12-03 05:22:04</sys_updated_on>
         </sys_choice_set>
         <sys_choice action="INSERT_OR_UPDATE">
             <dependent_value/>
-            <element>answer</element>
+            <element>status</element>
             <hint/>
             <inactive>false</inactive>
-            <label>Not Answered</label>
+            <label>Pending</label>
             <language>en</language>
-            <name>x_312586_automot_0_response</name>
+            <name>x_312586_automot_0_license</name>
             <sequence>1</sequence>
             <synonyms/>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:04</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:03</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>09a3c2c761d84d16b8350b196d96f6b4</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:04</sys_updated_on>
-            <value>not_answered</value>
+            <sys_updated_on>2026-12-03 05:59:03</sys_updated_on>
+            <value>pending</value>
         </sys_choice>
         <sys_choice action="INSERT_OR_UPDATE">
             <dependent_value/>
-            <element>answer</element>
+            <element>status</element>
             <hint/>
             <inactive>false</inactive>
-            <label>Pass</label>
+            <label>Active</label>
             <language>en</language>
-            <name>x_312586_automot_0_response</name>
+            <name>x_312586_automot_0_license</name>
             <sequence>2</sequence>
             <synonyms/>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:04</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:03</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>f9f052ef11a84ba39ecfa7f968454cfa</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:04</sys_updated_on>
-            <value>pass</value>
+            <sys_updated_on>2026-12-03 05:59:03</sys_updated_on>
+            <value>active</value>
         </sys_choice>
         <sys_choice action="INSERT_OR_UPDATE">
             <dependent_value/>
-            <element>answer</element>
+            <element>status</element>
             <hint/>
             <inactive>false</inactive>
-            <label>Fail</label>
+            <label>Expiring Soon</label>
             <language>en</language>
-            <name>x_312586_automot_0_response</name>
+            <name>x_312586_automot_0_license</name>
             <sequence>3</sequence>
             <synonyms/>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:04</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:03</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>44d3823f46cb421985ee2cc2618a7bc0</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:04</sys_updated_on>
-            <value>fail</value>
+            <sys_updated_on>2026-12-03 05:59:03</sys_updated_on>
+            <value>expiring_soon</value>
         </sys_choice>
         <sys_choice action="INSERT_OR_UPDATE">
             <dependent_value/>
-            <element>answer</element>
+            <element>status</element>
             <hint/>
             <inactive>false</inactive>
-            <label>N/A</label>
+            <label>Expired</label>
             <language>en</language>
-            <name>x_312586_automot_0_response</name>
+            <name>x_312586_automot_0_license</name>
             <sequence>4</sequence>
             <synonyms/>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:05</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:03</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>7d580c7477d747c69b24255d03600f8d</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:05</sys_updated_on>
-            <value>na</value>
+            <sys_updated_on>2026-12-03 05:59:03</sys_updated_on>
+            <value>expired</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>status</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Revoked</label>
+            <language>en</language>
+            <name>x_312586_automot_0_license</name>
+            <sequence>5</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:59:03</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:59:03</sys_updated_on>
+            <value>revoked</value>
         </sys_choice>
     </sys_choice>
 </record_update>

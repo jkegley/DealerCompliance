@@ -13,6 +13,6 @@
         <sys_update_name>sys_security_acl_role_12b2b7a81164477d831789255f8a7230</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
         <sys_updated_on>2026-12-03 05:22:08</sys_updated_on>
-        <sys_user_role display_value="">8cd05b67f8d44a67891d5a47a96fcc60</sys_user_role>
+        <sys_user_role display_value="x_312586_automot_0.dealer_audit_reader" name="x_312586_automot_0.dealer_audit_reader">8cd05b67f8d44a67891d5a47a96fcc60</sys_user_role>
     </sys_security_acl_role>
 </record_update>

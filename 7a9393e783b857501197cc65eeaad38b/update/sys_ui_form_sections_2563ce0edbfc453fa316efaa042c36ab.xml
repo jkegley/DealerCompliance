@@ -3,16 +3,16 @@
         <sys_ui_form_section action="INSERT_OR_UPDATE">
             <position>0</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:11</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:08</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
             <sys_id>70de1bdc53904dd6af690a8f161031d9</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_overrides/>
             <sys_ui_form display_value="x_312586_automot_0_metric" name="x_312586_automot_0_metric" sys_domain="global" view="Default view">2563ce0edbfc453fa316efaa042c36ab</sys_ui_form>
-            <sys_ui_section display_value="">41a6a7b9057244b5ae93fed21bb4837b</sys_ui_section>
+            <sys_ui_section caption="Dealer Compliance Metric" display_value="Dealer Compliance Metric" name="x_312586_automot_0_metric" sys_domain="global" view="Default view">41a6a7b9057244b5ae93fed21bb4837b</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:11</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:08</sys_updated_on>
         </sys_ui_form_section>
         <sys_ui_form action="INSERT_OR_UPDATE">
             <name>x_312586_automot_0_metric</name>

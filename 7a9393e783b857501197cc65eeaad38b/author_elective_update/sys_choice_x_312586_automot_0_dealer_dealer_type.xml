@@ -1,100 +1,114 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update>
-    <sys_choice action="INSERT_OR_UPDATE" field="response_type" table="x_312586_automot_0_tpl_item" version="3">
+    <sys_choice action="INSERT_OR_UPDATE" field="dealer_type" table="x_312586_automot_0_dealer" version="3">
         <sys_choice_set action="INSERT_OR_UPDATE">
-            <element>response_type</element>
-            <name>x_312586_automot_0_tpl_item</name>
+            <element>dealer_type</element>
+            <name>x_312586_automot_0_dealer</name>
             <sys_class_name>sys_choice_set</sys_class_name>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:05</sys_created_on>
-            <sys_id>cae1aac87e754d64a81b32d56f4420fe</sys_id>
+            <sys_created_on>2026-12-03 05:22:03</sys_created_on>
             <sys_mod_count>0</sys_mod_count>
-            <sys_name>response_type</sys_name>
+            <sys_name>dealer_type</sys_name>
             <sys_package display_value="Automotive Dealer Audit and Monitoring" source="x_312586_automot_0">7a9393e783b857501197cc65eeaad38b</sys_package>
             <sys_policy/>
             <sys_scope display_value="Automotive Dealer Audit and Monitoring">7a9393e783b857501197cc65eeaad38b</sys_scope>
-            <sys_update_name>sys_choice_x_312586_automot_0_tpl_item_response_type</sys_update_name>
+            <sys_update_name>sys_choice_x_312586_automot_0_dealer_dealer_type</sys_update_name>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:05</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:22:03</sys_updated_on>
         </sys_choice_set>
         <sys_choice action="INSERT_OR_UPDATE">
             <dependent_value/>
-            <element>response_type</element>
+            <element>dealer_type</element>
             <hint/>
             <inactive>false</inactive>
-            <label>Yes / No</label>
+            <label>New Vehicle</label>
             <language>en</language>
-            <name>x_312586_automot_0_tpl_item</name>
+            <name>x_312586_automot_0_dealer</name>
             <sequence>1</sequence>
             <synonyms/>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:05</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:02</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>7d6f7c5693274c96aedf597bcd117e6b</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:05</sys_updated_on>
-            <value>yes_no</value>
+            <sys_updated_on>2026-12-03 05:59:02</sys_updated_on>
+            <value>new_vehicle</value>
         </sys_choice>
         <sys_choice action="INSERT_OR_UPDATE">
             <dependent_value/>
-            <element>response_type</element>
+            <element>dealer_type</element>
             <hint/>
             <inactive>false</inactive>
-            <label>Yes / No / N/A</label>
+            <label>Used Vehicle</label>
             <language>en</language>
-            <name>x_312586_automot_0_tpl_item</name>
+            <name>x_312586_automot_0_dealer</name>
             <sequence>2</sequence>
             <synonyms/>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:05</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:02</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>0be9c06ecf26448f889d963872329094</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:05</sys_updated_on>
-            <value>yes_no_na</value>
+            <sys_updated_on>2026-12-03 05:59:02</sys_updated_on>
+            <value>used_vehicle</value>
         </sys_choice>
         <sys_choice action="INSERT_OR_UPDATE">
             <dependent_value/>
-            <element>response_type</element>
+            <element>dealer_type</element>
             <hint/>
             <inactive>false</inactive>
-            <label>Score 1-5</label>
+            <label>New and Used</label>
             <language>en</language>
-            <name>x_312586_automot_0_tpl_item</name>
+            <name>x_312586_automot_0_dealer</name>
             <sequence>3</sequence>
             <synonyms/>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:05</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:02</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>00a7b6dc0096467dbefeb3f616627c81</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:05</sys_updated_on>
-            <value>score_1_5</value>
+            <sys_updated_on>2026-12-03 05:59:02</sys_updated_on>
+            <value>both</value>
         </sys_choice>
         <sys_choice action="INSERT_OR_UPDATE">
             <dependent_value/>
-            <element>response_type</element>
+            <element>dealer_type</element>
             <hint/>
             <inactive>false</inactive>
-            <label>Text</label>
+            <label>Service Only</label>
             <language>en</language>
-            <name>x_312586_automot_0_tpl_item</name>
+            <name>x_312586_automot_0_dealer</name>
             <sequence>4</sequence>
             <synonyms/>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:05</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:02</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>797695ed083a43328bb1273945b49af8</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:05</sys_updated_on>
-            <value>text</value>
+            <sys_updated_on>2026-12-03 05:59:02</sys_updated_on>
+            <value>service_only</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>dealer_type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Parts Only</label>
+            <language>en</language>
+            <name>x_312586_automot_0_dealer</name>
+            <sequence>5</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:59:02</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:59:02</sys_updated_on>
+            <value>parts_only</value>
         </sys_choice>
     </sys_choice>
 </record_update>

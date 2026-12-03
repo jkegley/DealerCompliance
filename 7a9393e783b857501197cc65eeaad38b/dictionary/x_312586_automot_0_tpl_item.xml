@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="c98902e14967402cb907af5d63b4befd" label="Checklist Template Item" name="x_312586_automot_0_tpl_item" type="collection">
+        <element label="Critical Item" name="critical" type="boolean"/>
+        <element default="100" label="Order" name="item_order" type="integer"/>
+        <element display="true" label="Question" mandatory="true" max_length="1000" name="question" type="multi_two_lines"/>
+        <element default="1" label="Weight" name="weight" type="integer"/>
+        <element label="Requirement Reference" max_length="100" name="requirement_ref" type="string"/>
+        <element default="yes_no_na" label="Response Type" name="response_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Score 1-5" sequence="3" value="score_1_5"/>
+                <element inactive_on_update="false" label="Yes / No / N/A" sequence="2" value="yes_no_na"/>
+                <element inactive_on_update="false" label="Text" sequence="4" value="text"/>
+                <element inactive_on_update="false" label="Yes / No" sequence="1" value="yes_no"/>
+            </choice>
+        </element>
+        <element label="Guidance" max_length="4000" name="guidance" type="multi_two_lines"/>
+        <element label="Template" mandatory="true" name="template" reference="x_312586_automot_0_template" reference_cascade_rule="delete" type="reference"/>
+        <element label="Section" max_length="100" name="section" type="string"/>
+        <index name="index">
+            <element name="template"/>
+        </index>
+    </element>
+</database>

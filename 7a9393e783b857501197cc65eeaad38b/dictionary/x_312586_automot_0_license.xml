@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="cde4d4a9c1974d85ba0f914b6c611e11" label="Dealer License" name="x_312586_automot_0_license" type="collection">
+        <element default="active" label="Status" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Expiring Soon" sequence="3" value="expiring_soon"/>
+                <element inactive_on_update="false" label="Active" sequence="2" value="active"/>
+                <element inactive_on_update="false" label="Revoked" sequence="5" value="revoked"/>
+                <element inactive_on_update="false" label="Expired" sequence="4" value="expired"/>
+                <element inactive_on_update="false" label="Pending" sequence="1" value="pending"/>
+            </choice>
+        </element>
+        <element label="Jurisdiction" max_length="60" name="jurisdiction" type="string"/>
+        <element label="License Type" name="license_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Emissions Certification" sequence="5" value="emissions_cert"/>
+                <element inactive_on_update="false" label="Service License" sequence="3" value="service_license"/>
+                <element inactive_on_update="false" label="Dealer License" sequence="1" value="dealer_license"/>
+                <element inactive_on_update="false" label="Other" sequence="7" value="other"/>
+                <element inactive_on_update="false" label="Sales License" sequence="2" value="sales_license"/>
+                <element inactive_on_update="false" label="Business Permit" sequence="6" value="business_permit"/>
+                <element inactive_on_update="false" label="Finance &amp; Insurance License" sequence="4" value="finance_license"/>
+            </choice>
+        </element>
+        <element display="true" label="License Number" mandatory="true" max_length="60" name="license_number" type="string"/>
+        <element label="Issue Date" name="issue_date" type="glide_date"/>
+        <element label="Issuing Authority" max_length="100" name="issuing_authority" type="string"/>
+        <element label="Notes" max_length="4000" name="notes" type="multi_two_lines"/>
+        <element label="Expiration Date" name="expiration_date" type="glide_date"/>
+        <element label="Days to Expiration" name="days_to_expiration" read_only="true" read_only_option="instance_configured" type="integer"/>
+        <element label="Dealer" mandatory="true" name="dealer" reference="x_312586_automot_0_dealer" reference_cascade_rule="delete" type="reference"/>
+        <index name="index">
+            <element name="dealer"/>
+        </index>
+    </element>
+</database>

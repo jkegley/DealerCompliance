@@ -6,7 +6,6 @@
             <sys_class_name>sys_choice_set</sys_class_name>
             <sys_created_by>admin</sys_created_by>
             <sys_created_on>2026-12-03 05:22:04</sys_created_on>
-            <sys_id>06504acc03d24f56b9b0979fbdb283b8</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_name>license_type</sys_name>
             <sys_package display_value="Automotive Dealer Audit and Monitoring" source="x_312586_automot_0">7a9393e783b857501197cc65eeaad38b</sys_package>
@@ -27,13 +26,12 @@
             <sequence>1</sequence>
             <synonyms/>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:04</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:03</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>5c5ad0969ba84bfc84d35a2ab7d6411d</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:04</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:03</sys_updated_on>
             <value>dealer_license</value>
         </sys_choice>
         <sys_choice action="INSERT_OR_UPDATE">
@@ -47,13 +45,12 @@
             <sequence>2</sequence>
             <synonyms/>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:04</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:03</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>719aeccd4296405c92ef3ec95cb1cc23</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:04</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:03</sys_updated_on>
             <value>sales_license</value>
         </sys_choice>
         <sys_choice action="INSERT_OR_UPDATE">
@@ -67,13 +64,12 @@
             <sequence>3</sequence>
             <synonyms/>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:04</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:03</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>11269312b9e2463c8d324f19d0368eeb</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:04</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:03</sys_updated_on>
             <value>service_license</value>
         </sys_choice>
         <sys_choice action="INSERT_OR_UPDATE">
@@ -87,13 +83,12 @@
             <sequence>4</sequence>
             <synonyms/>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:04</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:03</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>c8227cd9ad1040358b5bd8175507b81d</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:04</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:03</sys_updated_on>
             <value>finance_license</value>
         </sys_choice>
         <sys_choice action="INSERT_OR_UPDATE">
@@ -107,13 +102,12 @@
             <sequence>5</sequence>
             <synonyms/>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:04</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:03</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>0607df7dea3447de84a9fa71f1f6dfbf</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:04</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:03</sys_updated_on>
             <value>emissions_cert</value>
         </sys_choice>
         <sys_choice action="INSERT_OR_UPDATE">
@@ -127,13 +121,12 @@
             <sequence>6</sequence>
             <synonyms/>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:04</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:03</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>b9359633d7504da2a3a88e0009b14d94</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:04</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:03</sys_updated_on>
             <value>business_permit</value>
         </sys_choice>
         <sys_choice action="INSERT_OR_UPDATE">
@@ -147,13 +140,12 @@
             <sequence>7</sequence>
             <synonyms/>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:04</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:03</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>66ee388c1e3c47bb9576482e309b7f4a</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:04</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:03</sys_updated_on>
             <value>other</value>
         </sys_choice>
     </sys_choice>

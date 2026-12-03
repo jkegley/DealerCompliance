@@ -3,16 +3,16 @@
         <sys_ui_form_section action="INSERT_OR_UPDATE">
             <position>0</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:11</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:08</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
             <sys_id>22f04458b2454200a30066ab63ed20d1</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_overrides/>
             <sys_ui_form display_value="x_312586_automot_0_finding" name="x_312586_automot_0_finding" sys_domain="global" view="Default view">8d40ed17dc53417fa9816bb6845c286d</sys_ui_form>
-            <sys_ui_section display_value="">cf9e3c5a24b646e8a97902996d529c0c</sys_ui_section>
+            <sys_ui_section caption="Audit Finding" display_value="Audit Finding" name="x_312586_automot_0_finding" sys_domain="global" view="Default view">cf9e3c5a24b646e8a97902996d529c0c</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:11</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:08</sys_updated_on>
         </sys_ui_form_section>
         <sys_ui_form action="INSERT_OR_UPDATE">
             <name>x_312586_automot_0_finding</name>
