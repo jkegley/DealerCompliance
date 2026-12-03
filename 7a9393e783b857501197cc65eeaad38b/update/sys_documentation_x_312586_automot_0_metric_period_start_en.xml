@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="period_start" label="Period Start" language="en" table="x_312586_automot_0_metric">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>period_start</element>
+            <help/>
+            <hint/>
+            <label>Period Start</label>
+            <language>en</language>
+            <name>x_312586_automot_0_metric</name>
+            <plural>Period Starts</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:21:29</sys_created_on>
+            <sys_id>6d3b591d96c44dc78487486f73ba0f5d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Period Start</sys_name>
+            <sys_package display_value="Automotive Dealer Audit and Monitoring" source="x_312586_automot_0">7a9393e783b857501197cc65eeaad38b</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Automotive Dealer Audit and Monitoring">7a9393e783b857501197cc65eeaad38b</sys_scope>
+            <sys_update_name>sys_documentation_x_312586_automot_0_metric_period_start_en</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:21:29</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

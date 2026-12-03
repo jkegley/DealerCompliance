@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="dealer_name" label="Dealer Name" language="en" table="x_312586_automot_0_dealer">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>dealer_name</element>
+            <help/>
+            <hint/>
+            <label>Dealer Name</label>
+            <language>en</language>
+            <name>x_312586_automot_0_dealer</name>
+            <plural>Dealer Names</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:21:25</sys_created_on>
+            <sys_id>9c5ae07e8103490589b34a03c70b05c3</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Dealer Name</sys_name>
+            <sys_package display_value="Automotive Dealer Audit and Monitoring" source="x_312586_automot_0">7a9393e783b857501197cc65eeaad38b</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Automotive Dealer Audit and Monitoring">7a9393e783b857501197cc65eeaad38b</sys_scope>
+            <sys_update_name>sys_documentation_x_312586_automot_0_dealer_dealer_name_en</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:21:25</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

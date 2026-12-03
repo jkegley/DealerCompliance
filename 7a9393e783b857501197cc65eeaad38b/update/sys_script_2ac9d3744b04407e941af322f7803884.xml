@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_312586_automot_0_finding</collection>
+        <condition/>
+        <description>Defaults the identified date and dealer, requires a remediation plan when closing as resolved, manages the closed date and recomputes days open.</description>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>Finding - set defaults and lifecycle</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[/**
+ * Business rule: Finding - set defaults and lifecycle
+ * Table: x_312586_automot_0_finding | before insert/update | order 100
+ *
+ * Stamps the identified date and dealer on insert, manages the closed date
+ * and keeps days_open current.
+ */
+(function executeRule(current, previous /*null when async*/) {
+    var closedStates = ['closed_resolved', 'closed_accepted', 'closed_false_positive'];
+
+    var isNew = current.isNewRecord();
+    var state = current.getValue('state') || '';
+    var priorState = (!isNew && previous) ? (previous.getValue('state') || '') : '';
+
+    if (isNew) {
+        if (!current.getValue('identified_date')) {
+            current.setValue('identified_date', new GlideDate().getValue());
+        }
+        if (!current.getValue('dealer')) {
+            var auditSysId = current.getValue('audit');
+            if (auditSysId) {
+                var audit = new GlideRecord('x_312586_automot_0_audit');
+                if (audit.get(auditSysId)) {
+                    var dealerSysId = audit.getValue('dealer');
+                    if (dealerSysId) {
+                        current.setValue('dealer', dealerSysId);
+                    }
+                }
+            }
+        }
+    }
+
+    var isClosed = closedStates.indexOf(state) > -1;
+    var wasClosed = closedStates.indexOf(priorState) > -1;
+
+    if (isClosed && !wasClosed) {
+        if (state === 'closed_resolved' && !current.getValue('remediation_plan')) {
+            gs.addErrorMessage('A remediation plan is required before this finding can be closed as resolved.');
+            current.setAbortAction(true);
+            return;
+        }
+        if (!current.getValue('closed_date')) {
+            current.setValue('closed_date', new GlideDateTime().getValue());
+        }
+    } else if (!isClosed && wasClosed) {
+        current.setValue('closed_date', '');
+    }
+
+    var identifiedDate = current.getValue('identified_date');
+    if (identifiedDate) {
+        var start = new GlideDateTime(identifiedDate + ' 00:00:00');
+        var closedDate = current.getValue('closed_date');
+        var end = closedDate ? new GlideDateTime(closedDate) : new GlideDateTime();
+        var days = Math.floor(GlideDateTime.subtract(start, end).getNumericValue() / 86400000);
+        if (days < 0) {
+            days = 0;
+        }
+        current.setValue('days_open', days);
+    }
+})(current, previous);
+]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 05:22:05</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>2ac9d3744b04407e941af322f7803884</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Finding - set defaults and lifecycle</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Automotive Dealer Audit and Monitoring" source="x_312586_automot_0">7a9393e783b857501197cc65eeaad38b</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Automotive Dealer Audit and Monitoring">7a9393e783b857501197cc65eeaad38b</sys_scope>
+        <sys_update_name>sys_script_2ac9d3744b04407e941af322f7803884</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 05:22:05</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=2ac9d3744b04407e941af322f7803884"/>
+</record_update>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role">
+    <sys_security_acl_role action="INSERT_OR_UPDATE">
+        <sys_class_name>sys_security_acl_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 05:22:09</sys_created_on>
+        <sys_id>84415c29ff16428eba5a1d8c485e1eaf</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_312586_automot_0_response.*.x_312586_automot_0.dealer_audit_reader</sys_name>
+        <sys_package display_value="Automotive Dealer Audit and Monitoring" source="x_312586_automot_0">7a9393e783b857501197cc65eeaad38b</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Automotive Dealer Audit and Monitoring">7a9393e783b857501197cc65eeaad38b</sys_scope>
+        <sys_security_acl display_value="x_312586_automot_0_response.*">ed6ae25b145340e989b129b790ab1c34</sys_security_acl>
+        <sys_update_name>sys_security_acl_role_84415c29ff16428eba5a1d8c485e1eaf</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 05:22:09</sys_updated_on>
+        <sys_user_role display_value="">8cd05b67f8d44a67891d5a47a96fcc60</sys_user_role>
+    </sys_security_acl_role>
+</record_update>

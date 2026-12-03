@@ -1,0 +1,454 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_operation">
+    <sys_ws_operation action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <consumes>application/json</consumes>
+        <consumes_customized>false</consumes_customized>
+        <default_operation_uri/>
+        <enforce_acl>5d75e5a9368b41ae91ca835ebc90a521</enforce_acl>
+        <http_method>GET</http_method>
+        <name>dashboard</name>
+        <operation_script><![CDATA[/**
+ * Scripted REST resource script.
+ *
+ * GET /api/x_312586_automot_0/dealer_audit/dashboard
+ *
+ * Aggregates the complete payload for the "Dealer Compliance Overview"
+ * dashboard in a single call.
+ *
+ * Rules honoured by this script:
+ *  - ES5 only (no let/const, arrow functions or template literals).
+ *  - Plain GlideRecord reads so record ACLs are enforced for the caller.
+ *  - Read-only: nothing is inserted, updated or deleted.
+ *  - Every reference / choice read is null guarded.
+ */
+(function process(/*RESTAPIRequest*/ request, /*RESTAPIResponse*/ response) {
+    var DEALER = 'x_312586_automot_0_dealer';
+    var AUDIT = 'x_312586_automot_0_audit';
+    var FINDING = 'x_312586_automot_0_finding';
+    var LICENSE = 'x_312586_automot_0_license';
+    var METRIC = 'x_312586_automot_0_metric';
+
+    var OPEN_FINDING_STATES = 'open,remediation_plan,in_remediation,pending_verification';
+    var IN_FLIGHT_AUDIT_STATES = ['draft', 'scheduled', 'in_progress', 'pending_review'];
+    var AUDIT_STATES = ['draft', 'scheduled', 'in_progress', 'pending_review', 'completed', 'cancelled'];
+    var RISK_TIERS = ['low', 'medium', 'high', 'critical'];
+    var SEVERITIES = ['critical', 'high', 'medium', 'low'];
+    var MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var COMPLIANCE_TARGET = 80;
+    var ROW_LIMIT = 10;
+
+    /* ------------------------------------------------------------ helpers */
+
+    function str(value) {
+        return value === null || value === undefined ? '' : '' + value;
+    }
+
+    function num(value) {
+        var parsed = parseFloat(str(value));
+        return isNaN(parsed) ? 0 : parsed;
+    }
+
+    function intOrNull(value) {
+        var raw = str(value);
+        if (raw === '') {
+            return null;
+        }
+        var parsed = parseInt(raw, 10);
+        return isNaN(parsed) ? null : parsed;
+    }
+
+    function decOrNull(value) {
+        var raw = str(value);
+        if (raw === '') {
+            return null;
+        }
+        var parsed = parseFloat(raw);
+        return isNaN(parsed) ? null : parsed;
+    }
+
+    function round1(value) {
+        return Math.round(num(value) * 10) / 10;
+    }
+
+    /** Display value of a reference / choice field, '' when empty. */
+    function label(gr, field) {
+        if (!gr.getValue(field)) {
+            return '';
+        }
+        return str(gr.getDisplayValue(field));
+    }
+
+    /** Raw value of a field, '' when empty. */
+    function value(gr, field) {
+        return str(gr.getValue(field));
+    }
+
+    function today() {
+        return new GlideDate().getValue();
+    }
+
+    function dateOffset(days) {
+        var gdt = new GlideDateTime();
+        gdt.addDaysUTC(days);
+        return gdt.getDate().getValue();
+    }
+
+    function dateTimeOffset(days) {
+        var gdt = new GlideDateTime();
+        gdt.addDaysUTC(days);
+        return gdt.getValue();
+    }
+
+    function countRecords(table, encodedQuery) {
+        var gr = new GlideRecord(table);
+        if (encodedQuery) {
+            gr.addEncodedQuery(encodedQuery);
+        }
+        gr.query();
+        return gr.getRowCount();
+    }
+
+    function monthLabel(key) {
+        var parts = str(key).split('-');
+        if (parts.length < 2) {
+            return str(key);
+        }
+        var monthIndex = parseInt(parts[1], 10) - 1;
+        if (isNaN(monthIndex) || monthIndex < 0 || monthIndex > 11) {
+            return str(key);
+        }
+        return MONTH_NAMES[monthIndex] + ' ' + parts[0];
+    }
+
+    /* ------------------------------------------------------------ summary */
+
+    function averageOf(table, encodedQuery, field) {
+        var gr = new GlideRecord(table);
+        gr.addEncodedQuery(encodedQuery);
+        gr.query();
+        var total = 0;
+        var rows = 0;
+        while (gr.next()) {
+            total += num(gr.getValue(field));
+            rows++;
+        }
+        return rows > 0 ? round1(total / rows) : 0;
+    }
+
+    function buildSummary() {
+        var now = today();
+        var in60 = dateOffset(60);
+        var since90 = dateTimeOffset(-90);
+
+        var dealersByRiskTier = {};
+        var i;
+        for (i = 0; i < RISK_TIERS.length; i++) {
+            dealersByRiskTier[RISK_TIERS[i]] = countRecords(DEALER, 'risk_tier=' + RISK_TIERS[i]);
+        }
+
+        var auditsByState = {};
+        var auditsInFlight = 0;
+        for (i = 0; i < AUDIT_STATES.length; i++) {
+            auditsByState[AUDIT_STATES[i]] = countRecords(AUDIT, 'state=' + AUDIT_STATES[i]);
+        }
+        for (i = 0; i < IN_FLIGHT_AUDIT_STATES.length; i++) {
+            auditsInFlight += auditsByState[IN_FLIGHT_AUDIT_STATES[i]];
+        }
+
+        var openFindingsBySeverity = {};
+        for (i = 0; i < SEVERITIES.length; i++) {
+            openFindingsBySeverity[SEVERITIES[i]] = countRecords(
+                FINDING,
+                'stateIN' + OPEN_FINDING_STATES + '^severity=' + SEVERITIES[i]
+            );
+        }
+
+        var completed90 = countRecords(AUDIT, 'state=completed^end_date>=' + since90);
+        var passed90 = countRecords(
+            AUDIT,
+            'state=completed^end_date>=' + since90 + '^resultINpass,pass_with_conditions'
+        );
+
+        return {
+            totalDealers: countRecords(DEALER, ''),
+            activeDealers: countRecords(DEALER, 'status=active'),
+            dealersByRiskTier: dealersByRiskTier,
+            averageComplianceScore: averageOf(DEALER, 'status=active^compliance_scoreISNOTEMPTY', 'compliance_score'),
+            complianceTarget: COMPLIANCE_TARGET,
+            dealersBelowTarget: countRecords(DEALER, 'compliance_scoreISNOTEMPTY^compliance_score<' + COMPLIANCE_TARGET),
+            totalAudits: countRecords(AUDIT, ''),
+            auditsByState: auditsByState,
+            auditsInFlight: auditsInFlight,
+            auditsCompletedLast90Days: completed90,
+            auditPassRate90Days: completed90 > 0 ? round1((passed90 * 100) / completed90) : 0,
+            totalOpenFindings: countRecords(FINDING, 'stateIN' + OPEN_FINDING_STATES),
+            openFindingsBySeverity: openFindingsBySeverity,
+            overdueFindings: countRecords(
+                FINDING,
+                'stateIN' + OPEN_FINDING_STATES + '^due_dateISNOTEMPTY^due_date<' + now
+            ),
+            averageDaysOpen: averageOf(FINDING, 'stateIN' + OPEN_FINDING_STATES, 'days_open'),
+            licensesExpiring60Days: countRecords(
+                LICENSE,
+                'statusINpending,active,expiring_soon^expiration_dateISNOTEMPTY^expiration_date>=' +
+                    now +
+                    '^expiration_date<=' +
+                    in60
+            ),
+            expiredLicenses: countRecords(LICENSE, 'status=expired'),
+            auditsOverdue: countRecords(DEALER, 'next_audit_dueISNOTEMPTY^next_audit_due<' + now),
+        };
+    }
+
+    /* ------------------------------------------------------ at-risk dealers */
+
+    function buildAtRiskDealers() {
+        var rows = [];
+        var gr = new GlideRecord(DEALER);
+        gr.orderByDesc('critical_findings');
+        gr.orderBy('compliance_score');
+        gr.setLimit(ROW_LIMIT);
+        gr.query();
+        while (gr.next()) {
+            rows.push({
+                sys_id: str(gr.getUniqueValue()),
+                table: DEALER,
+                number: value(gr, 'number'),
+                dealer_name: value(gr, 'dealer_name'),
+                franchise_brand: label(gr, 'franchise_brand'),
+                status: label(gr, 'status'),
+                status_value: value(gr, 'status'),
+                risk_tier: label(gr, 'risk_tier'),
+                risk_tier_value: value(gr, 'risk_tier'),
+                compliance_score: decOrNull(gr.getValue('compliance_score')),
+                open_findings: intOrNull(gr.getValue('open_findings')),
+                critical_findings: intOrNull(gr.getValue('critical_findings')),
+                last_audit_date: value(gr, 'last_audit_date'),
+                next_audit_due: value(gr, 'next_audit_due'),
+            });
+        }
+        return rows;
+    }
+
+    /* -------------------------------------------------------- recent audits */
+
+    function mapAudit(gr) {
+        return {
+            sys_id: str(gr.getUniqueValue()),
+            table: AUDIT,
+            number: value(gr, 'number'),
+            dealer_name: label(gr, 'dealer'),
+            audit_type: label(gr, 'audit_type'),
+            state: label(gr, 'state'),
+            state_value: value(gr, 'state'),
+            score: decOrNull(gr.getValue('score')),
+            result: label(gr, 'result'),
+            result_value: value(gr, 'result'),
+            critical_failures: intOrNull(gr.getValue('critical_failures')),
+            findings_count: intOrNull(gr.getValue('findings_count')),
+            lead_auditor: label(gr, 'lead_auditor'),
+            scheduled_date: value(gr, 'scheduled_date'),
+            end_date: value(gr, 'end_date'),
+        };
+    }
+
+    function buildRecentAudits() {
+        var rows = [];
+        var dated = new GlideRecord(AUDIT);
+        dated.addEncodedQuery('end_dateISNOTEMPTY');
+        dated.orderByDesc('end_date');
+        dated.setLimit(ROW_LIMIT);
+        dated.query();
+        while (dated.next()) {
+            rows.push(mapAudit(dated));
+        }
+        if (rows.length >= ROW_LIMIT) {
+            return rows;
+        }
+
+        /* Fall back to scheduled_date, then sys_updated_on, for audits
+           that have not been closed out yet. */
+        var pending = new GlideRecord(AUDIT);
+        pending.addEncodedQuery('end_dateISEMPTY');
+        pending.orderByDesc('scheduled_date');
+        pending.orderByDesc('sys_updated_on');
+        pending.setLimit(ROW_LIMIT - rows.length);
+        pending.query();
+        while (pending.next()) {
+            rows.push(mapAudit(pending));
+        }
+        return rows;
+    }
+
+    /* --------------------------------------------------------- open findings */
+
+    function mapFinding(gr, now) {
+        var dueDate = value(gr, 'due_date');
+        return {
+            sys_id: str(gr.getUniqueValue()),
+            table: FINDING,
+            number: value(gr, 'number'),
+            title: value(gr, 'title'),
+            dealer_name: label(gr, 'dealer'),
+            severity: label(gr, 'severity'),
+            severity_value: value(gr, 'severity'),
+            state: label(gr, 'state'),
+            state_value: value(gr, 'state'),
+            due_date: dueDate,
+            days_open: intOrNull(gr.getValue('days_open')),
+            assigned_to: label(gr, 'assigned_to'),
+            overdue: dueDate !== '' && dueDate < now,
+        };
+    }
+
+    function buildOpenFindings() {
+        var now = today();
+        var rows = [];
+        var severityIndex;
+        var pass;
+        for (severityIndex = 0; severityIndex < SEVERITIES.length; severityIndex++) {
+            /* Pass 0 = findings with a due date (earliest first),
+               pass 1 = findings without a due date. */
+            for (pass = 0; pass < 2; pass++) {
+                if (rows.length >= ROW_LIMIT) {
+                    return rows;
+                }
+                var gr = new GlideRecord(FINDING);
+                gr.addEncodedQuery(
+                    'stateIN' +
+                        OPEN_FINDING_STATES +
+                        '^severity=' +
+                        SEVERITIES[severityIndex] +
+                        (pass === 0 ? '^due_dateISNOTEMPTY' : '^due_dateISEMPTY')
+                );
+                gr.orderBy('due_date');
+                gr.orderBy('number');
+                gr.setLimit(ROW_LIMIT - rows.length);
+                gr.query();
+                while (gr.next()) {
+                    rows.push(mapFinding(gr, now));
+                }
+            }
+        }
+        return rows;
+    }
+
+    /* ----------------------------------------------------- expiring licenses */
+
+    function buildExpiringLicenses() {
+        var rows = [];
+        var gr = new GlideRecord(LICENSE);
+        gr.addEncodedQuery('statusINexpiring_soon,expired');
+        gr.orderBy('expiration_date');
+        gr.setLimit(ROW_LIMIT);
+        gr.query();
+        while (gr.next()) {
+            rows.push({
+                sys_id: str(gr.getUniqueValue()),
+                table: LICENSE,
+                dealer_name: label(gr, 'dealer'),
+                license_number: value(gr, 'license_number'),
+                license_type: label(gr, 'license_type'),
+                expiration_date: value(gr, 'expiration_date'),
+                days_to_expiration: intOrNull(gr.getValue('days_to_expiration')),
+                status: label(gr, 'status'),
+                status_value: value(gr, 'status'),
+            });
+        }
+        return rows;
+    }
+
+    /* ---------------------------------------------------------- score trend */
+
+    function buildScoreTrend() {
+        var gr = new GlideRecord(METRIC);
+        gr.addEncodedQuery('metric=compliance_score^measurement_dateISNOTEMPTY^valueISNOTEMPTY');
+        gr.orderByDesc('measurement_date');
+        gr.setLimit(2000);
+        gr.query();
+
+        var keys = [];
+        var buckets = {};
+        while (gr.next()) {
+            var measured = value(gr, 'measurement_date');
+            if (measured.length < 7) {
+                continue;
+            }
+            var key = measured.substring(0, 7);
+            if (!buckets[key]) {
+                if (keys.length >= 12) {
+                    continue;
+                }
+                buckets[key] = { total: 0, samples: 0 };
+                keys.push(key);
+            }
+            buckets[key].total += num(gr.getValue('value'));
+            buckets[key].samples++;
+        }
+
+        keys.reverse();
+        var series = [];
+        for (var i = 0; i < keys.length; i++) {
+            var bucket = buckets[keys[i]];
+            series.push({
+                month: keys[i],
+                label: monthLabel(keys[i]),
+                value: bucket.samples > 0 ? round1(bucket.total / bucket.samples) : 0,
+                samples: bucket.samples,
+            });
+        }
+        return series;
+    }
+
+    /* ----------------------------------------------------------------- main */
+
+    try {
+        var body = {
+            generatedOn: new GlideDateTime().getDisplayValue(),
+            generatedOnUtc: new GlideDateTime().getValue(),
+            summary: buildSummary(),
+            atRiskDealers: buildAtRiskDealers(),
+            recentAudits: buildRecentAudits(),
+            openFindings: buildOpenFindings(),
+            expiringLicenses: buildExpiringLicenses(),
+            scoreTrend: buildScoreTrend(),
+            error: null,
+        };
+        response.setStatus(200);
+        response.setBody(body);
+    } catch (e) {
+        gs.error('[dealer_audit/dashboard] failed: ' + e);
+        response.setStatus(500);
+        response.setBody({
+            error: 'Unable to build the dealer compliance dashboard payload.',
+            detail: str(e),
+        });
+    }
+})(request, response);
+]]></operation_script>
+        <operation_uri>/api/x_312586_automot_0/dealer_audit/dashboard</operation_uri>
+        <produces>application/json</produces>
+        <produces_customized>false</produces_customized>
+        <relative_path>/dashboard</relative_path>
+        <request_example/>
+        <requires_acl_authorization>true</requires_acl_authorization>
+        <requires_authentication>true</requires_authentication>
+        <requires_snc_internal_role>true</requires_snc_internal_role>
+        <short_description>Returns summary KPIs, at-risk dealers, recent audits, open findings, expiring li</short_description>
+        <support_trailing_slash>false</support_trailing_slash>
+        <sys_class_name>sys_ws_operation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 05:22:18</sys_created_on>
+        <sys_id>9ee48f141978480cb4cfcb8fd345916f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>dashboard</sys_name>
+        <sys_package display_value="Automotive Dealer Audit and Monitoring" source="x_312586_automot_0">7a9393e783b857501197cc65eeaad38b</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Automotive Dealer Audit and Monitoring">7a9393e783b857501197cc65eeaad38b</sys_scope>
+        <sys_update_name>sys_ws_operation_9ee48f141978480cb4cfcb8fd345916f</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 05:22:18</sys_updated_on>
+        <web_service_definition display_value="Dealer Audit API">b488756d9e924a318caff42b2891c41f</web_service_definition>
+        <web_service_version/>
+    </sys_ws_operation>
+</record_update>

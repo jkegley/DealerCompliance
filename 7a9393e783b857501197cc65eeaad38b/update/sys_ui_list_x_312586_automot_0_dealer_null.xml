@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_list parent="" relationship="" sys_domain="global" table="x_312586_automot_0_dealer" version="2" view="">
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>number</element>
+            <list_id display_value="x_312586_automot_0_dealer" element="NULL" name="x_312586_automot_0_dealer" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">9dd5529825de4e09a7835d45263fa41c</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>0</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:12</sys_created_on>
+            <sys_id>efb9c68ba0974cfb8d75fd72d5847229</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:12</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>dealer_name</element>
+            <list_id display_value="x_312586_automot_0_dealer" element="NULL" name="x_312586_automot_0_dealer" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">9dd5529825de4e09a7835d45263fa41c</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>1</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:12</sys_created_on>
+            <sys_id>49bda8a4946f442881669f8fcfd65225</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:12</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>dealer_code</element>
+            <list_id display_value="x_312586_automot_0_dealer" element="NULL" name="x_312586_automot_0_dealer" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">9dd5529825de4e09a7835d45263fa41c</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>2</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:12</sys_created_on>
+            <sys_id>b4a51bf579954f2685c131b6e7071460</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:12</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>franchise_brand</element>
+            <list_id display_value="x_312586_automot_0_dealer" element="NULL" name="x_312586_automot_0_dealer" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">9dd5529825de4e09a7835d45263fa41c</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>3</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:12</sys_created_on>
+            <sys_id>0b413011dc764f8ba64d663cd9792178</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:12</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>dealer_type</element>
+            <list_id display_value="x_312586_automot_0_dealer" element="NULL" name="x_312586_automot_0_dealer" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">9dd5529825de4e09a7835d45263fa41c</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>4</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:12</sys_created_on>
+            <sys_id>d6b6f421bb6e48a88a8f507670283c94</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:12</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>status</element>
+            <list_id display_value="x_312586_automot_0_dealer" element="NULL" name="x_312586_automot_0_dealer" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">9dd5529825de4e09a7835d45263fa41c</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>5</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:12</sys_created_on>
+            <sys_id>40d5cbd46e3d4687ba9089370a57d2e7</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:12</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>risk_tier</element>
+            <list_id display_value="x_312586_automot_0_dealer" element="NULL" name="x_312586_automot_0_dealer" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">9dd5529825de4e09a7835d45263fa41c</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>6</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:12</sys_created_on>
+            <sys_id>19d1b47216b143c886520dc8b37566af</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:12</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>compliance_score</element>
+            <list_id display_value="x_312586_automot_0_dealer" element="NULL" name="x_312586_automot_0_dealer" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">9dd5529825de4e09a7835d45263fa41c</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>7</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:12</sys_created_on>
+            <sys_id>7b6dbe809c7c424dad9fb5e40cb1c982</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:12</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>open_findings</element>
+            <list_id display_value="x_312586_automot_0_dealer" element="NULL" name="x_312586_automot_0_dealer" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">9dd5529825de4e09a7835d45263fa41c</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>8</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:12</sys_created_on>
+            <sys_id>c5e7440d0e684f16921f0304e4b92904</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:12</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>next_audit_due</element>
+            <list_id display_value="x_312586_automot_0_dealer" element="NULL" name="x_312586_automot_0_dealer" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">9dd5529825de4e09a7835d45263fa41c</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>9</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:12</sys_created_on>
+            <sys_id>f04718e3b1c64075a5e62dd22ae86464</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:12</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list_element action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element>account_manager</element>
+            <list_id display_value="x_312586_automot_0_dealer" element="NULL" name="x_312586_automot_0_dealer" parent="NULL" relationship="NULL" sys_domain="global" view="Default view">9dd5529825de4e09a7835d45263fa41c</list_id>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <position>10</position>
+            <sum>false</sum>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:12</sys_created_on>
+            <sys_id>7b28ec5cf5974daf9f5973c203fbbc83</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:12</sys_updated_on>
+        </sys_ui_list_element>
+        <sys_ui_list action="INSERT_OR_UPDATE">
+            <average_value>false</average_value>
+            <element/>
+            <max_value>false</max_value>
+            <min_value>false</min_value>
+            <name>x_312586_automot_0_dealer</name>
+            <parent/>
+            <position/>
+            <relationship/>
+            <sum>false</sum>
+            <sys_class_name>sys_ui_list</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:12</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>9dd5529825de4e09a7835d45263fa41c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_312586_automot_0_dealer</sys_name>
+            <sys_package display_value="Automotive Dealer Audit and Monitoring" source="x_312586_automot_0">7a9393e783b857501197cc65eeaad38b</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Automotive Dealer Audit and Monitoring">7a9393e783b857501197cc65eeaad38b</sys_scope>
+            <sys_update_name>sys_ui_list_x_312586_automot_0_dealer_null</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:12</sys_updated_on>
+            <sys_user/>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_list>
+    </sys_ui_list>
+</record_update>

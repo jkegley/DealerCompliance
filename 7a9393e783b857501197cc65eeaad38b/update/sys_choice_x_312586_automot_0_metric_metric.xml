@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_choice action="INSERT_OR_UPDATE" field="metric" table="x_312586_automot_0_metric" version="3">
+        <sys_choice_set action="INSERT_OR_UPDATE">
+            <element>metric</element>
+            <name>x_312586_automot_0_metric</name>
+            <sys_class_name>sys_choice_set</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:04</sys_created_on>
+            <sys_id>d5e905a06da84111aaf3b818e756f678</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>metric</sys_name>
+            <sys_package display_value="Automotive Dealer Audit and Monitoring" source="x_312586_automot_0">7a9393e783b857501197cc65eeaad38b</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Automotive Dealer Audit and Monitoring">7a9393e783b857501197cc65eeaad38b</sys_scope>
+            <sys_update_name>sys_choice_x_312586_automot_0_metric_metric</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:04</sys_updated_on>
+        </sys_choice_set>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>metric</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Compliance Score</label>
+            <language>en</language>
+            <name>x_312586_automot_0_metric</name>
+            <sequence>1</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:04</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>b202d025207e41f5a014f0e84f8a5927</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:04</sys_updated_on>
+            <value>compliance_score</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>metric</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Audit Pass Rate</label>
+            <language>en</language>
+            <name>x_312586_automot_0_metric</name>
+            <sequence>2</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:04</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>9da6afa5465d44748aeebeedbbf67cb2</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:04</sys_updated_on>
+            <value>audit_pass_rate</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>metric</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Open Findings</label>
+            <language>en</language>
+            <name>x_312586_automot_0_metric</name>
+            <sequence>3</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:04</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>b1caa1188b5e4f1fb1ef6b105ee627a5</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:04</sys_updated_on>
+            <value>open_findings</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>metric</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Critical Findings</label>
+            <language>en</language>
+            <name>x_312586_automot_0_metric</name>
+            <sequence>4</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:04</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>4b01287250354d0a90540bb0a08d4bff</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:04</sys_updated_on>
+            <value>critical_findings</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>metric</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Remediation Timeliness</label>
+            <language>en</language>
+            <name>x_312586_automot_0_metric</name>
+            <sequence>5</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:04</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>c4fc5843463b4e62befb4efb66f88255</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:04</sys_updated_on>
+            <value>remediation_timeliness</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>metric</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>License Validity</label>
+            <language>en</language>
+            <name>x_312586_automot_0_metric</name>
+            <sequence>6</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:04</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>65c4fa2501e842daaaf2e26ed8355a36</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:04</sys_updated_on>
+            <value>license_validity</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>metric</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Customer Satisfaction Index</label>
+            <language>en</language>
+            <name>x_312586_automot_0_metric</name>
+            <sequence>7</sequence>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:04</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>a88cf9a23b6c4b60878205a445978851</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:04</sys_updated_on>
+            <value>csi_score</value>
+        </sys_choice>
+    </sys_choice>
+</record_update>
