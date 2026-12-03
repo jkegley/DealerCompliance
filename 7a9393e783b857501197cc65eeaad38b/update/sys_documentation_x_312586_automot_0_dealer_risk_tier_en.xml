@@ -3,7 +3,7 @@
         <sys_documentation action="INSERT_OR_UPDATE">
             <element>risk_tier</element>
             <help/>
-            <hint/>
+            <hint>Derived from the latest compliance score and open finding profile. Tick Risk Tier Manually Set to pin this value and stop it being recalculated.</hint>
             <label>Risk Tier</label>
             <language>en</language>
             <name>x_312586_automot_0_dealer</name>

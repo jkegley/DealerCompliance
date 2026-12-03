@@ -344,6 +344,7 @@ AuditScoreUtil.prototype = {
 
         var lastAuditDate = '';
         var complianceScore = 0;
+        var hasCompletedAudit = false;
         var completed = new GlideRecord(this.AUDIT);
         completed.addQuery('dealer', dealer.getUniqueValue());
         completed.addQuery('state', 'completed');
@@ -352,6 +353,7 @@ AuditScoreUtil.prototype = {
         completed.setLimit(1);
         completed.query();
         if (completed.next()) {
+            hasCompletedAudit = true;
             var endDate = completed.getValue('end_date');
             if (endDate) {
                 lastAuditDate = new GlideDateTime(endDate).getDate().getValue();
@@ -362,15 +364,129 @@ AuditScoreUtil.prototype = {
             complianceScore = isNaN(score) ? 0 : score;
         }
 
+        var openFindings = this._countOpenFindings(dealer.getUniqueValue(), '');
+        var criticalFindings = this._countOpenFindings(dealer.getUniqueValue(), 'critical');
+
         dealer.setValue('audit_count', auditCount);
         dealer.setValue('last_audit_date', lastAuditDate);
         dealer.setValue('compliance_score', complianceScore);
-        dealer.setValue('open_findings', this._countOpenFindings(dealer.getUniqueValue(), ''));
-        dealer.setValue('critical_findings', this._countOpenFindings(dealer.getUniqueValue(), 'critical'));
+        dealer.setValue('open_findings', openFindings);
+        dealer.setValue('critical_findings', criticalFindings);
+
+        /*
+         * Risk tier is derived from the latest compliance score and the open
+         * finding profile, unless an auditor has pinned it by ticking
+         * risk_tier_manual. An empty derivation means "leave the tier alone".
+         */
+        if (!this._isTrue(dealer.getValue('risk_tier_manual'))) {
+            var derivedTier = this._riskTierFor(complianceScore, openFindings, criticalFindings, hasCompletedAudit);
+            if (derivedTier) {
+                dealer.setValue('risk_tier', derivedTier);
+            }
+        }
+
         dealer.setWorkflow(false);
         dealer.update();
 
         return true;
+    },
+
+    /**
+     * Pure risk tier derivation, with no record access so that it is cheap and
+     * predictable. Returns '' when there is nothing to derive from, which
+     * callers treat as "leave the existing tier unchanged".
+     *
+     *   critical - any open critical finding, or a score below 60
+     *   high     - a score below 75, or 3 or more open findings
+     *   medium   - a score below 90, or any open finding
+     *   low      - a score of 90 or above with no open findings
+     *
+     * An open critical finding is decisive on its own, so it is honoured even
+     * for a dealer that has never been audited. Without a completed audit and
+     * without a critical finding there is no evidence to tier on, so the
+     * curated value is preserved.
+     *
+     * @param {number} score latest compliance score
+     * @param {number} openFindings count of non-closed findings
+     * @param {number} criticalFindings count of non-closed critical findings
+     * @param {boolean} hasCompletedAudit whether the dealer has been audited
+     * @return {string} risk tier choice value, or ''
+     */
+    _riskTierFor: function (score, openFindings, criticalFindings, hasCompletedAudit) {
+        var open = parseInt(openFindings, 10);
+        if (isNaN(open) || open < 0) {
+            open = 0;
+        }
+        var critical = parseInt(criticalFindings, 10);
+        if (isNaN(critical) || critical < 0) {
+            critical = 0;
+        }
+
+        if (critical > 0) {
+            return 'critical';
+        }
+        if (!hasCompletedAudit) {
+            return '';
+        }
+
+        var value = parseFloat(score);
+        if (isNaN(value)) {
+            value = 0;
+        }
+
+        if (value < 60) {
+            return 'critical';
+        }
+        if (value < 75 || open >= 3) {
+            return 'high';
+        }
+        if (value < 90 || open >= 1) {
+            return 'medium';
+        }
+        return 'low';
+    },
+
+    /**
+     * Recomputes and stores only the risk tier for a dealer, using the values
+     * already rolled up on the record. Respects the risk_tier_manual pin.
+     * Intended for backfills and ad hoc recalculation; the normal path is
+     * rollupDealer, which derives the tier as part of its own write.
+     *
+     * @param {string} dealerSysId sys_id of the dealer
+     * @return {string} the newly stored tier, or '' when nothing changed
+     */
+    deriveRiskTier: function (dealerSysId) {
+        if (!dealerSysId) {
+            return '';
+        }
+        var dealer = new GlideRecord(this.DEALER);
+        if (!dealer.get('' + dealerSysId)) {
+            return '';
+        }
+        if (this._isTrue(dealer.getValue('risk_tier_manual'))) {
+            return '';
+        }
+
+        var audited = new GlideRecord(this.AUDIT);
+        audited.addQuery('dealer', dealer.getUniqueValue());
+        audited.addQuery('state', 'completed');
+        audited.setLimit(1);
+        audited.query();
+
+        var tier = this._riskTierFor(
+            dealer.getValue('compliance_score'),
+            dealer.getValue('open_findings'),
+            dealer.getValue('critical_findings'),
+            audited.hasNext()
+        );
+        if (!tier || tier === dealer.getValue('risk_tier')) {
+            return '';
+        }
+
+        dealer.setValue('risk_tier', tier);
+        dealer.setWorkflow(false);
+        dealer.update();
+        return tier;
     },
 
     /* ------------------------------------------------------------------ */

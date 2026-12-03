@@ -4,13 +4,13 @@
             <element>.begin_split</element>
             <position>0</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:13</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
             <sys_id>0384d711aa7540de811aaf84d2eebb0e</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:13</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
             <sys_user/>
             <type>.begin_split</type>
         </sys_ui_element>
@@ -18,13 +18,13 @@
             <element>number</element>
             <position>1</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:13</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
             <sys_id>1104b703331e4e45badb8745bd323549</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:13</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -32,13 +32,13 @@
             <element>dealer_name</element>
             <position>2</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:13</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
             <sys_id>700e4636ebae4111ac452d0ee8e31fcc</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:13</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -46,13 +46,13 @@
             <element>dealer_code</element>
             <position>3</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:13</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
             <sys_id>c411dfd9c8434cd49d4b3f400a000c79</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:13</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -60,13 +60,13 @@
             <element>franchise_brand</element>
             <position>4</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:13</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
             <sys_id>91cdb24a7ac94ea08f39645d1676e7a1</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:13</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -74,13 +74,13 @@
             <element>dealer_type</element>
             <position>5</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:13</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
             <sys_id>be88f1819373448c8f2bdb4c008ee624</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:13</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -88,13 +88,13 @@
             <element>status</element>
             <position>6</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:13</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
             <sys_id>3ded67f146084b5ea8122741b01877d6</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:13</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
@@ -102,335 +102,349 @@
             <element>risk_tier</element>
             <position>7</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:13</sys_created_on>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
             <sys_id>78eef10ef06440d282d88e652db86da5</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:13</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>risk_tier_manual</element>
+            <position>8</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
+            <sys_id>197c099cf6c14a759bdca580343c87de</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>primary_contact</element>
-            <position>8</position>
+            <position>9</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:13</sys_created_on>
-            <sys_id>23b2b8b1c2c143b9966c3a525807bffc</sys_id>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
+            <sys_id>5ba0a89caf9c4aec949e82ba824c23e2</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:13</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>account_manager</element>
-            <position>9</position>
+            <position>10</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:13</sys_created_on>
-            <sys_id>17b3bf24df9a484fbb761c263d142c82</sys_id>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
+            <sys_id>9da366c9f26643e39203f4806a9bbb64</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:13</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>.split</element>
-            <position>10</position>
+            <position>11</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:13</sys_created_on>
-            <sys_id>bfc814841a1e474a98d0dffe06ff0f25</sys_id>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
+            <sys_id>b0dfa833cb574cf791c4c55cac37aea6</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:13</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
             <sys_user/>
             <type>.split</type>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>email</element>
-            <position>11</position>
+            <position>12</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:13</sys_created_on>
-            <sys_id>ca74a9db0c364dec91bff33bbd4ce22d</sys_id>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
+            <sys_id>baa03c695abb4c8eb1d649934f817753</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:13</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>phone</element>
-            <position>12</position>
+            <position>13</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:13</sys_created_on>
-            <sys_id>4a6d9b5243ff4cf3be447a87b6ee785b</sys_id>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
+            <sys_id>cc9fa991f29c469dbc595d076915b0d4</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:13</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>website</element>
-            <position>13</position>
+            <position>14</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:13</sys_created_on>
-            <sys_id>bf1bf96b94614db9b12a40c9e1112cac</sys_id>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
+            <sys_id>3a0eaddd701a44f3aea8c9e159f9c766</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:13</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>city</element>
-            <position>14</position>
+            <position>15</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:13</sys_created_on>
-            <sys_id>1a23c7311b5a456f859d0b8cee153b52</sys_id>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
+            <sys_id>3b235ee1e83046838028a05c8edb8d32</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:13</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>state_province</element>
-            <position>15</position>
+            <position>16</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:13</sys_created_on>
-            <sys_id>55de5173dae84d9396b110a8e34950ea</sys_id>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
+            <sys_id>1ca69ef7427a45c4b1ebc1bb633c6096</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:13</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>postal_code</element>
-            <position>16</position>
+            <position>17</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:13</sys_created_on>
-            <sys_id>a63a060d8bf54ba8b16076734d8e66c3</sys_id>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
+            <sys_id>506913eaffc84c3784aa77a34f8df6aa</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:13</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>country</element>
-            <position>17</position>
+            <position>18</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:13</sys_created_on>
-            <sys_id>2e56d9392ea34e2fba454628c0b957d3</sys_id>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
+            <sys_id>c18c1b21bc9b4aab8e7671211c2ec378</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:13</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>onboarding_date</element>
-            <position>18</position>
+            <position>19</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:13</sys_created_on>
-            <sys_id>640b933731cc4bb8812fcd54446734ce</sys_id>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
+            <sys_id>33be740b4bc24b378cc47fd3337c31b3</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:13</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>next_audit_due</element>
-            <position>19</position>
+            <position>20</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:13</sys_created_on>
-            <sys_id>b1667197a36040adb81412118e622425</sys_id>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
+            <sys_id>286b0a37bae7475b9a3eebe69f7535c9</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:13</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>.end_split</element>
-            <position>20</position>
+            <position>21</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:13</sys_created_on>
-            <sys_id>348b6a7a17d04d52899746fe3dbe5e73</sys_id>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
+            <sys_id>374b7c968a8846fdb57cfec7ebc5a3e3</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:13</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
             <sys_user/>
             <type>.end_split</type>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>.begin_split</element>
-            <position>21</position>
+            <position>22</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:13</sys_created_on>
-            <sys_id>1b865201cb3742e0aeceeb5e64ab0997</sys_id>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
+            <sys_id>1a2fb08679504b7987626a3b43c4d9cc</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:13</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
             <sys_user/>
             <type>.begin_split</type>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>compliance_score</element>
-            <position>22</position>
+            <position>23</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:13</sys_created_on>
-            <sys_id>54dcbe0121754bdfbc1d0e1ae4e367c3</sys_id>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
+            <sys_id>914f8a8e8d5c44fa8635ab6c477f1c5a</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:13</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>last_audit_date</element>
-            <position>23</position>
+            <position>24</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:13</sys_created_on>
-            <sys_id>73775911b1dd4143b16cb6e926277fc5</sys_id>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
+            <sys_id>d044fb3eca85443f8b1f92f7eea32fd4</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:13</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>audit_count</element>
-            <position>24</position>
+            <position>25</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:13</sys_created_on>
-            <sys_id>8d58c6d315ef425292f353fef9533185</sys_id>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
+            <sys_id>a6484a0a883c48c2be5cb08b10660624</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:13</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>.split</element>
-            <position>25</position>
+            <position>26</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:13</sys_created_on>
-            <sys_id>713af56bb89640cc8199fd9ee2c7a10c</sys_id>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
+            <sys_id>6333295c5ba64ae993e84ddbe172e3ee</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:13</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
             <sys_user/>
             <type>.split</type>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>open_findings</element>
-            <position>26</position>
+            <position>27</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:13</sys_created_on>
-            <sys_id>2fe554a54b5d41b9a5cfeac5a5d980d4</sys_id>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
+            <sys_id>6df4a4cba08e4ef495fef6eb8f3d70fd</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:13</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>critical_findings</element>
-            <position>27</position>
+            <position>28</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:13</sys_created_on>
-            <sys_id>9876a17fdd8d4f57865c8bfffc3430d0</sys_id>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
+            <sys_id>58589663ee2f42ad88f63d724ed24d0b</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:13</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>.end_split</element>
-            <position>28</position>
+            <position>29</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:13</sys_created_on>
-            <sys_id>926efcade36f41f69ef63b8a77ffd30e</sys_id>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
+            <sys_id>4887e7294eeb47d6b7d608ce32068297</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:13</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
             <sys_user/>
             <type>.end_split</type>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>street</element>
-            <position>29</position>
+            <position>30</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:13</sys_created_on>
-            <sys_id>29ad732b621e40f29f21cf00314ba4aa</sys_id>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
+            <sys_id>e18f5ef5e2b64cbea7adb8c466b8c2b8</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:13</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
         <sys_ui_element action="INSERT_OR_UPDATE">
             <element>notes</element>
-            <position>30</position>
+            <position>31</position>
             <sys_created_by>admin</sys_created_by>
-            <sys_created_on>2026-12-03 05:22:13</sys_created_on>
-            <sys_id>7ffa1c5a066747b9b9e0316ff086ac85</sys_id>
+            <sys_created_on>2026-12-03 05:59:12</sys_created_on>
+            <sys_id>858fdef2f5874447996bffaede80993e</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_ui_formatter/>
             <sys_ui_section caption="Dealer" display_value="Dealer" name="x_312586_automot_0_dealer" sys_domain="global" view="Default view">0228c69304e44080b1b7898b248797f3</sys_ui_section>
             <sys_updated_by>admin</sys_updated_by>
-            <sys_updated_on>2026-12-03 05:22:13</sys_updated_on>
+            <sys_updated_on>2026-12-03 05:59:12</sys_updated_on>
             <sys_user/>
             <type/>
         </sys_ui_element>
