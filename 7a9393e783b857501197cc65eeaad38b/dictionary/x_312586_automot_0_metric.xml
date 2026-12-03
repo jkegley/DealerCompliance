@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="d1f0c2b4e84a4e7aab9a357effab7891" label="Dealer Compliance Metric" name="x_312586_automot_0_metric" type="collection">
+        <element label="Period End" name="period_end" type="glide_date"/>
+        <element label="Value" mandatory="true" name="value" type="decimal"/>
+        <element label="Period Start" name="period_start" type="glide_date"/>
+        <element label="Measurement Date" mandatory="true" name="measurement_date" type="glide_date"/>
+        <element label="Variance" name="variance" read_only="true" read_only_option="instance_configured" type="decimal"/>
+        <element label="Audit" name="audit" reference="x_312586_automot_0_audit" type="reference"/>
+        <element label="Target" name="target" type="decimal"/>
+        <element label="Trend" name="trend" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Declining" sequence="3" value="declining"/>
+                <element inactive_on_update="false" label="Improving" sequence="1" value="improving"/>
+                <element inactive_on_update="false" label="Stable" sequence="2" value="stable"/>
+            </choice>
+        </element>
+        <element label="Dealer" mandatory="true" name="dealer" reference="x_312586_automot_0_dealer" reference_cascade_rule="delete" type="reference"/>
+        <element label="Comments" max_length="4000" name="comments" type="multi_two_lines"/>
+        <element display="true" label="Metric" mandatory="true" name="metric" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Critical Findings" sequence="4" value="critical_findings"/>
+                <element inactive_on_update="false" label="License Validity" sequence="6" value="license_validity"/>
+                <element inactive_on_update="false" label="Audit Pass Rate" sequence="2" value="audit_pass_rate"/>
+                <element inactive_on_update="false" label="Customer Satisfaction Index" sequence="7" value="csi_score"/>
+                <element inactive_on_update="false" label="Open Findings" sequence="3" value="open_findings"/>
+                <element inactive_on_update="false" label="Compliance Score" sequence="1" value="compliance_score"/>
+                <element inactive_on_update="false" label="Remediation Timeliness" sequence="5" value="remediation_timeliness"/>
+            </choice>
+        </element>
+        <element default="percent" label="Unit" name="unit" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Count" sequence="2" value="count"/>
+                <element inactive_on_update="false" label="Percent" sequence="1" value="percent"/>
+                <element inactive_on_update="false" label="Score" sequence="4" value="score"/>
+                <element inactive_on_update="false" label="Days" sequence="3" value="days"/>
+            </choice>
+        </element>
+        <element default="audit" label="Source" name="source" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Integration" sequence="3" value="integration"/>
+                <element inactive_on_update="false" label="Manual Entry" sequence="2" value="manual"/>
+                <element inactive_on_update="false" label="Audit" sequence="1" value="audit"/>
+            </choice>
+        </element>
+        <index name="index">
+            <element name="audit"/>
+        </index>
+        <index name="index2">
+            <element name="dealer"/>
+        </index>
+    </element>
+</database>

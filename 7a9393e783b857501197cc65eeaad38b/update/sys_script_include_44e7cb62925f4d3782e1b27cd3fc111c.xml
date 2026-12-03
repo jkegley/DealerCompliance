@@ -1,0 +1,784 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_312586_automot_0.AuditScoreUtil</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Dealer audit utility: generateChecklist, calculateScore, rollupDealer, createFindingsFromFailures, snapshotMetrics, insertMetric, computeTrend and getRoleRecipients.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>AuditScoreUtil</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[/**
+ * AuditScoreUtil
+ *
+ * Reusable server-side helper for the Automotive Dealer Audit and Monitoring
+ * application. Used by business rules, scheduled jobs and UI actions.
+ *
+ * ES5 only (no let/const/arrow functions/template literals).
+ * All reference field reads are null guarded.
+ */
+var AuditScoreUtil = Class.create();
+
+AuditScoreUtil.prototype = {
+    initialize: function () {
+        this.AUDIT = 'x_312586_automot_0_audit';
+        this.DEALER = 'x_312586_automot_0_dealer';
+        this.FINDING = 'x_312586_automot_0_finding';
+        this.LICENSE = 'x_312586_automot_0_license';
+        this.METRIC = 'x_312586_automot_0_metric';
+        this.RESPONSE = 'x_312586_automot_0_response';
+        this.TEMPLATE = 'x_312586_automot_0_template';
+        this.TPL_ITEM = 'x_312586_automot_0_tpl_item';
+        this.CLOSED_FINDING_STATES = 'closed_resolved,closed_accepted,closed_false_positive';
+        this.DEFAULT_PASSING_SCORE = 80;
+    },
+
+    /* ------------------------------------------------------------------ */
+    /* Internal helpers                                                    */
+    /* ------------------------------------------------------------------ */
+
+    /**
+     * Loads an audit record. Returns null when the sys_id is empty or unknown.
+     */
+    _getAudit: function (auditSysId) {
+        if (!auditSysId) {
+            return null;
+        }
+        var gr = new GlideRecord(this.AUDIT);
+        if (!gr.get('' + auditSysId)) {
+            return null;
+        }
+        return gr;
+    },
+
+    /** Normalizes a weight value: anything below 1 counts as 1. */
+    _weight: function (gr) {
+        var weight = parseInt(gr.getValue('weight'), 10);
+        if (isNaN(weight) || weight < 1) {
+            weight = 1;
+        }
+        return weight;
+    },
+
+    /** True when a boolean column is set. */
+    _isTrue: function (value) {
+        return value === '1' || value === 'true' || value === true;
+    },
+
+    /** Today's date as a yyyy-MM-dd string. */
+    _today: function () {
+        return new GlideDate().getValue();
+    },
+
+    /** Current date/time as a yyyy-MM-dd HH:mm:ss string. */
+    _now: function () {
+        return new GlideDateTime().getValue();
+    },
+
+    /** Today plus the given number of days, as a yyyy-MM-dd string. */
+    _dateOffset: function (days) {
+        var gdt = new GlideDateTime();
+        gdt.addDaysLocalTime(days);
+        return gdt.getDate().getValue();
+    },
+
+    /** Whole days between a yyyy-MM-dd date and a date/time (or now). */
+    _daysBetween: function (startDate, endDateTime) {
+        if (!startDate) {
+            return 0;
+        }
+        var start = new GlideDateTime(startDate + ' 00:00:00');
+        var end = endDateTime ? new GlideDateTime(endDateTime) : new GlideDateTime();
+        var diff = GlideDateTime.subtract(start, end);
+        var days = Math.floor(diff.getNumericValue() / 86400000);
+        if (days < 0) {
+            days = 0;
+        }
+        return days;
+    },
+
+    /** Reads the passing score of an audit's template, defaulting to 80. */
+    _passingScore: function (templateSysId) {
+        if (!templateSysId) {
+            return this.DEFAULT_PASSING_SCORE;
+        }
+        var tpl = new GlideRecord(this.TEMPLATE);
+        if (!tpl.get('' + templateSysId)) {
+            return this.DEFAULT_PASSING_SCORE;
+        }
+        var score = parseFloat(tpl.getValue('passing_score'));
+        if (isNaN(score)) {
+            return this.DEFAULT_PASSING_SCORE;
+        }
+        return score;
+    },
+
+    /** Counts findings for a dealer that are not in a closed_* state. */
+    _countOpenFindings: function (dealerSysId, severity) {
+        var gr = new GlideRecord(this.FINDING);
+        gr.addQuery('dealer', dealerSysId);
+        gr.addQuery('state', 'NOT IN', this.CLOSED_FINDING_STATES);
+        if (severity) {
+            gr.addQuery('severity', severity);
+        }
+        gr.query();
+        return gr.getRowCount();
+    },
+
+    /* ------------------------------------------------------------------ */
+    /* Checklist generation                                                */
+    /* ------------------------------------------------------------------ */
+
+    /**
+     * Creates one response row per active template item for the audit.
+     * Idempotent: returns 0 without doing anything when responses already exist.
+     *
+     * @param {string} auditSysId sys_id of the audit
+     * @return {number} number of responses created
+     */
+    generateChecklist: function (auditSysId) {
+        var audit = this._getAudit(auditSysId);
+        if (!audit) {
+            return 0;
+        }
+
+        var templateSysId = audit.getValue('template');
+        if (!templateSysId) {
+            return 0;
+        }
+
+        var existing = new GlideRecord(this.RESPONSE);
+        existing.addQuery('audit', audit.getUniqueValue());
+        existing.setLimit(1);
+        existing.query();
+        if (existing.hasNext()) {
+            return 0;
+        }
+
+        var items = new GlideRecord(this.TPL_ITEM);
+        items.addQuery('template', templateSysId);
+        items.addQuery('template.active', true);
+        items.orderBy('item_order');
+        items.query();
+
+        var created = 0;
+        while (items.next()) {
+            var response = new GlideRecord(this.RESPONSE);
+            response.initialize();
+            response.setValue('audit', audit.getUniqueValue());
+            response.setValue('template_item', items.getUniqueValue());
+            response.setValue('item_order', items.getValue('item_order'));
+            response.setValue('section', items.getValue('section'));
+            response.setValue('question', items.getValue('question'));
+            response.setValue('weight', this._weight(items));
+            response.setValue('critical', this._isTrue(items.getValue('critical')));
+            response.setValue('answer', 'not_answered');
+            if (response.insert()) {
+                created++;
+            }
+        }
+        return created;
+    },
+
+    /* ------------------------------------------------------------------ */
+    /* Scoring                                                             */
+    /* ------------------------------------------------------------------ */
+
+    /**
+     * Recomputes the weighted score and roll-up counters for an audit and
+     * writes them back with setWorkflow(false) so that no business rule is
+     * re-triggered (this method is itself called from the response rule).
+     *
+     * @param {string} auditSysId sys_id of the audit
+     * @return {Object} computed counters, score and result
+     */
+    calculateScore: function (auditSysId) {
+        var computed = {
+            total_items: 0,
+            items_passed: 0,
+            items_failed: 0,
+            items_na: 0,
+            items_unanswered: 0,
+            critical_failures: 0,
+            score: 0,
+            result: 'not_rated'
+        };
+
+        var audit = this._getAudit(auditSysId);
+        if (!audit) {
+            return computed;
+        }
+
+        var passingScore = this._passingScore(audit.getValue('template'));
+        var weightEarned = 0;
+        var weightPossible = 0;
+
+        var response = new GlideRecord(this.RESPONSE);
+        response.addQuery('audit', audit.getUniqueValue());
+        response.query();
+
+        while (response.next()) {
+            computed.total_items++;
+
+            var weight = this._weight(response);
+            var answer = response.getValue('answer') || 'not_answered';
+            var critical = this._isTrue(response.getValue('critical'));
+
+            var responseType = '';
+            var templateItemId = response.getValue('template_item');
+            if (templateItemId) {
+                var item = new GlideRecord(this.TPL_ITEM);
+                if (item.get('' + templateItemId)) {
+                    responseType = item.getValue('response_type') || '';
+                }
+            }
+
+            if (answer === 'na') {
+                computed.items_na++;
+                continue;
+            }
+
+            if (responseType === 'score_1_5') {
+                /*
+                 * Scored (1-5) items contribute partial credit:
+                 *   score_value >= 4  -> full weight earned, counted as passed
+                 *   score_value == 3  -> half the weight earned, counted as
+                 *                        passed (pass with partial credit)
+                 *   score_value <= 2  -> zero weight earned, counted as failed
+                 * In all three cases the item's full weight is included in the
+                 * denominator. An empty or zero score_value is unanswered and
+                 * is excluded from both numerator and denominator.
+                 */
+                var scoreValue = parseInt(response.getValue('score_value'), 10);
+                if (isNaN(scoreValue) || scoreValue <= 0) {
+                    computed.items_unanswered++;
+                    continue;
+                }
+                weightPossible += weight;
+                if (scoreValue >= 4) {
+                    weightEarned += weight;
+                    computed.items_passed++;
+                } else if (scoreValue === 3) {
+                    weightEarned += weight / 2;
+                    computed.items_passed++;
+                } else {
+                    computed.items_failed++;
+                    if (critical) {
+                        computed.critical_failures++;
+                    }
+                }
+                continue;
+            }
+
+            if (answer === 'pass') {
+                weightEarned += weight;
+                weightPossible += weight;
+                computed.items_passed++;
+            } else if (answer === 'fail') {
+                weightPossible += weight;
+                computed.items_failed++;
+                if (critical) {
+                    computed.critical_failures++;
+                }
+            } else {
+                computed.items_unanswered++;
+            }
+        }
+
+        if (weightPossible > 0) {
+            computed.score = Math.round((weightEarned / weightPossible) * 10000) / 100;
+        } else {
+            computed.score = 0;
+        }
+
+        if (computed.total_items === 0) {
+            computed.result = 'not_rated';
+        } else if (computed.critical_failures > 0 || computed.score < passingScore) {
+            computed.result = 'fail';
+        } else if (computed.items_failed > 0) {
+            computed.result = 'pass_with_conditions';
+        } else {
+            computed.result = 'pass';
+        }
+
+        audit.setValue('total_items', computed.total_items);
+        audit.setValue('items_passed', computed.items_passed);
+        audit.setValue('items_failed', computed.items_failed);
+        audit.setValue('items_na', computed.items_na);
+        audit.setValue('items_unanswered', computed.items_unanswered);
+        audit.setValue('critical_failures', computed.critical_failures);
+        audit.setValue('score', computed.score);
+        audit.setValue('result', computed.result);
+        audit.setWorkflow(false);
+        audit.update();
+
+        return computed;
+    },
+
+    /* ------------------------------------------------------------------ */
+    /* Dealer roll-up                                                      */
+    /* ------------------------------------------------------------------ */
+
+    /**
+     * Recomputes the dealer scorecard fields. Writes with setWorkflow(false)
+     * to avoid business rule recursion.
+     *
+     * @param {string} dealerSysId sys_id of the dealer
+     * @return {boolean} true when the dealer was updated
+     */
+    rollupDealer: function (dealerSysId) {
+        if (!dealerSysId) {
+            return false;
+        }
+        var dealer = new GlideRecord(this.DEALER);
+        if (!dealer.get('' + dealerSysId)) {
+            return false;
+        }
+
+        var audits = new GlideRecord(this.AUDIT);
+        audits.addQuery('dealer', dealer.getUniqueValue());
+        audits.addQuery('state', '!=', 'cancelled');
+        audits.query();
+        var auditCount = audits.getRowCount();
+
+        var lastAuditDate = '';
+        var complianceScore = 0;
+        var hasCompletedAudit = false;
+        var completed = new GlideRecord(this.AUDIT);
+        completed.addQuery('dealer', dealer.getUniqueValue());
+        completed.addQuery('state', 'completed');
+        completed.orderByDesc('end_date');
+        completed.orderByDesc('scheduled_date');
+        completed.setLimit(1);
+        completed.query();
+        if (completed.next()) {
+            hasCompletedAudit = true;
+            var endDate = completed.getValue('end_date');
+            if (endDate) {
+                lastAuditDate = new GlideDateTime(endDate).getDate().getValue();
+            } else {
+                lastAuditDate = completed.getValue('scheduled_date') || '';
+            }
+            var score = parseFloat(completed.getValue('score'));
+            complianceScore = isNaN(score) ? 0 : score;
+        }
+
+        var openFindings = this._countOpenFindings(dealer.getUniqueValue(), '');
+        var criticalFindings = this._countOpenFindings(dealer.getUniqueValue(), 'critical');
+
+        dealer.setValue('audit_count', auditCount);
+        dealer.setValue('last_audit_date', lastAuditDate);
+        dealer.setValue('compliance_score', complianceScore);
+        dealer.setValue('open_findings', openFindings);
+        dealer.setValue('critical_findings', criticalFindings);
+
+        /*
+         * Risk tier is derived from the latest compliance score and the open
+         * finding profile, unless an auditor has pinned it by ticking
+         * risk_tier_manual. An empty derivation means "leave the tier alone".
+         */
+        if (!this._isTrue(dealer.getValue('risk_tier_manual'))) {
+            var derivedTier = this._riskTierFor(complianceScore, openFindings, criticalFindings, hasCompletedAudit);
+            if (derivedTier) {
+                dealer.setValue('risk_tier', derivedTier);
+            }
+        }
+
+        dealer.setWorkflow(false);
+        dealer.update();
+
+        return true;
+    },
+
+    /**
+     * Pure risk tier derivation, with no record access so that it is cheap and
+     * predictable. Returns '' when there is nothing to derive from, which
+     * callers treat as "leave the existing tier unchanged".
+     *
+     *   critical - any open critical finding, or a score below 60
+     *   high     - a score below 75, or 3 or more open findings
+     *   medium   - a score below 90, or any open finding
+     *   low      - a score of 90 or above with no open findings
+     *
+     * An open critical finding is decisive on its own, so it is honoured even
+     * for a dealer that has never been audited. Without a completed audit and
+     * without a critical finding there is no evidence to tier on, so the
+     * curated value is preserved.
+     *
+     * @param {number} score latest compliance score
+     * @param {number} openFindings count of non-closed findings
+     * @param {number} criticalFindings count of non-closed critical findings
+     * @param {boolean} hasCompletedAudit whether the dealer has been audited
+     * @return {string} risk tier choice value, or ''
+     */
+    _riskTierFor: function (score, openFindings, criticalFindings, hasCompletedAudit) {
+        var open = parseInt(openFindings, 10);
+        if (isNaN(open) || open < 0) {
+            open = 0;
+        }
+        var critical = parseInt(criticalFindings, 10);
+        if (isNaN(critical) || critical < 0) {
+            critical = 0;
+        }
+
+        if (critical > 0) {
+            return 'critical';
+        }
+        if (!hasCompletedAudit) {
+            return '';
+        }
+
+        var value = parseFloat(score);
+        if (isNaN(value)) {
+            value = 0;
+        }
+
+        if (value < 60) {
+            return 'critical';
+        }
+        if (value < 75 || open >= 3) {
+            return 'high';
+        }
+        if (value < 90 || open >= 1) {
+            return 'medium';
+        }
+        return 'low';
+    },
+
+    /**
+     * Recomputes and stores only the risk tier for a dealer, using the values
+     * already rolled up on the record. Respects the risk_tier_manual pin.
+     * Intended for backfills and ad hoc recalculation; the normal path is
+     * rollupDealer, which derives the tier as part of its own write.
+     *
+     * @param {string} dealerSysId sys_id of the dealer
+     * @return {string} the newly stored tier, or '' when nothing changed
+     */
+    deriveRiskTier: function (dealerSysId) {
+        if (!dealerSysId) {
+            return '';
+        }
+        var dealer = new GlideRecord(this.DEALER);
+        if (!dealer.get('' + dealerSysId)) {
+            return '';
+        }
+        if (this._isTrue(dealer.getValue('risk_tier_manual'))) {
+            return '';
+        }
+
+        var audited = new GlideRecord(this.AUDIT);
+        audited.addQuery('dealer', dealer.getUniqueValue());
+        audited.addQuery('state', 'completed');
+        audited.setLimit(1);
+        audited.query();
+
+        var tier = this._riskTierFor(
+            dealer.getValue('compliance_score'),
+            dealer.getValue('open_findings'),
+            dealer.getValue('critical_findings'),
+            audited.hasNext()
+        );
+        if (!tier || tier === dealer.getValue('risk_tier')) {
+            return '';
+        }
+
+        dealer.setValue('risk_tier', tier);
+        dealer.setWorkflow(false);
+        dealer.update();
+        return tier;
+    },
+
+    /* ------------------------------------------------------------------ */
+    /* Findings                                                            */
+    /* ------------------------------------------------------------------ */
+
+    /**
+     * Creates a finding for every failed response that does not already have
+     * one. Idempotent - responses that are already linked to a finding are
+     * skipped.
+     *
+     * @param {string} auditSysId sys_id of the audit
+     * @return {number} number of findings created
+     */
+    createFindingsFromFailures: function (auditSysId) {
+        var audit = this._getAudit(auditSysId);
+        if (!audit) {
+            return 0;
+        }
+
+        var dealerSysId = audit.getValue('dealer') || '';
+        var category = '';
+        var templateSysId = audit.getValue('template');
+        if (templateSysId) {
+            var tpl = new GlideRecord(this.TEMPLATE);
+            if (tpl.get('' + templateSysId)) {
+                category = tpl.getValue('category') || '';
+            }
+        }
+
+        var accountManager = '';
+        if (dealerSysId) {
+            var dealer = new GlideRecord(this.DEALER);
+            if (dealer.get(dealerSysId)) {
+                accountManager = dealer.getValue('account_manager') || '';
+            }
+        }
+
+        var today = this._today();
+        var created = 0;
+
+        var response = new GlideRecord(this.RESPONSE);
+        response.addQuery('audit', audit.getUniqueValue());
+        response.addQuery('answer', 'fail');
+        response.query();
+
+        while (response.next()) {
+            var responseSysId = response.getUniqueValue();
+
+            var duplicate = new GlideRecord(this.FINDING);
+            duplicate.addQuery('response', responseSysId);
+            duplicate.setLimit(1);
+            duplicate.query();
+            if (duplicate.hasNext()) {
+                continue;
+            }
+
+            var critical = this._isTrue(response.getValue('critical'));
+            var severity = critical ? 'critical' : 'medium';
+
+            var question = response.getValue('question') || 'Audit checklist failure';
+            var title = question;
+            if (title.length > 160) {
+                title = title.substring(0, 157) + '...';
+            }
+
+            var description = 'Checklist question: ' + question;
+            var evidence = response.getValue('evidence');
+            if (evidence) {
+                description += '\n\nEvidence:\n' + evidence;
+            }
+            var auditorNotes = response.getValue('auditor_notes');
+            if (auditorNotes) {
+                description += '\n\nAuditor notes:\n' + auditorNotes;
+            }
+            if (description.length > 4000) {
+                description = description.substring(0, 4000);
+            }
+
+            var dueDays = (severity === 'critical' || severity === 'high') ? 30 : 60;
+
+            var finding = new GlideRecord(this.FINDING);
+            finding.initialize();
+            if (dealerSysId) {
+                finding.setValue('dealer', dealerSysId);
+            }
+            finding.setValue('audit', audit.getUniqueValue());
+            finding.setValue('response', responseSysId);
+            finding.setValue('title', title);
+            finding.setValue('description', description);
+            if (category) {
+                finding.setValue('category', category);
+            }
+            finding.setValue('severity', severity);
+            finding.setValue('state', 'open');
+            finding.setValue('identified_date', today);
+            finding.setValue('due_date', this._dateOffset(dueDays));
+            if (accountManager) {
+                finding.setValue('assigned_to', accountManager);
+            }
+            if (finding.insert()) {
+                created++;
+            }
+        }
+
+        return created;
+    },
+
+    /* ------------------------------------------------------------------ */
+    /* Metrics                                                             */
+    /* ------------------------------------------------------------------ */
+
+    /**
+     * Determines the trend for a metric by comparing the new value with the
+     * most recent prior row of the same metric for the dealer.
+     *
+     * @param {string} dealerSysId sys_id of the dealer
+     * @param {string} metric metric choice value
+     * @param {number} value new value
+     * @param {boolean} higherIsBetter true for score metrics, false for counts
+     * @return {string} improving | stable | declining, or '' when no history
+     */
+    computeTrend: function (dealerSysId, metric, value, higherIsBetter) {
+        if (!dealerSysId || !metric) {
+            return '';
+        }
+        var prior = new GlideRecord(this.METRIC);
+        prior.addQuery('dealer', dealerSysId);
+        prior.addQuery('metric', metric);
+        prior.orderByDesc('measurement_date');
+        prior.orderByDesc('sys_created_on');
+        prior.setLimit(1);
+        prior.query();
+        if (!prior.next()) {
+            return '';
+        }
+        var previous = parseFloat(prior.getValue('value'));
+        if (isNaN(previous)) {
+            return '';
+        }
+        if (value === previous) {
+            return 'stable';
+        }
+        var better = higherIsBetter ? (value > previous) : (value < previous);
+        return better ? 'improving' : 'declining';
+    },
+
+    /**
+     * Inserts a single dealer compliance metric row.
+     *
+     * @return {number} 1 when inserted, otherwise 0
+     */
+    insertMetric: function (dealerSysId, auditSysId, metric, value, target, unit, source, measurementDate, periodStart, periodEnd, higherIsBetter) {
+        if (!dealerSysId || !metric) {
+            return 0;
+        }
+        var numericValue = parseFloat(value);
+        if (isNaN(numericValue)) {
+            numericValue = 0;
+        }
+        var numericTarget = parseFloat(target);
+        if (isNaN(numericTarget)) {
+            numericTarget = 0;
+        }
+
+        var trend = this.computeTrend(dealerSysId, metric, numericValue, higherIsBetter);
+
+        var gr = new GlideRecord(this.METRIC);
+        gr.initialize();
+        gr.setValue('dealer', dealerSysId);
+        if (auditSysId) {
+            gr.setValue('audit', auditSysId);
+        }
+        gr.setValue('metric', metric);
+        gr.setValue('measurement_date', measurementDate || this._today());
+        if (periodStart) {
+            gr.setValue('period_start', periodStart);
+        }
+        if (periodEnd) {
+            gr.setValue('period_end', periodEnd);
+        }
+        gr.setValue('value', numericValue);
+        gr.setValue('target', numericTarget);
+        gr.setValue('variance', numericValue - numericTarget);
+        gr.setValue('unit', unit || 'percent');
+        if (trend) {
+            gr.setValue('trend', trend);
+        }
+        gr.setValue('source', source || 'audit');
+
+        return gr.insert() ? 1 : 0;
+    },
+
+    /**
+     * Snapshots the audit driven metrics for the dealer when an audit is
+     * completed.
+     *
+     * @param {string} auditSysId sys_id of the audit
+     * @return {number} number of metric rows inserted
+     */
+    snapshotMetrics: function (auditSysId) {
+        var audit = this._getAudit(auditSysId);
+        if (!audit) {
+            return 0;
+        }
+        var dealerSysId = audit.getValue('dealer');
+        if (!dealerSysId) {
+            return 0;
+        }
+        var dealer = new GlideRecord(this.DEALER);
+        if (!dealer.get('' + dealerSysId)) {
+            return 0;
+        }
+
+        var passingScore = this._passingScore(audit.getValue('template'));
+        var score = parseFloat(audit.getValue('score'));
+        if (isNaN(score)) {
+            score = 0;
+        }
+        var openFindings = parseInt(dealer.getValue('open_findings'), 10);
+        if (isNaN(openFindings)) {
+            openFindings = 0;
+        }
+        var criticalFindings = parseInt(dealer.getValue('critical_findings'), 10);
+        if (isNaN(criticalFindings)) {
+            criticalFindings = 0;
+        }
+
+        var today = this._today();
+        var inserted = 0;
+
+        // Score metric: a higher value is better.
+        inserted += this.insertMetric(dealer.getUniqueValue(), audit.getUniqueValue(), 'compliance_score',
+            score, passingScore, 'percent', 'audit', today, '', '', true);
+        // Count metrics: a lower value is better.
+        inserted += this.insertMetric(dealer.getUniqueValue(), audit.getUniqueValue(), 'open_findings',
+            openFindings, 0, 'count', 'audit', today, '', '', false);
+        inserted += this.insertMetric(dealer.getUniqueValue(), audit.getUniqueValue(), 'critical_findings',
+            criticalFindings, 0, 'count', 'audit', today, '', '', false);
+
+        return inserted;
+    },
+
+    /* ------------------------------------------------------------------ */
+    /* Notification helpers                                                */
+    /* ------------------------------------------------------------------ */
+
+    /**
+     * Returns a comma separated list of active user sys_ids that hold the
+     * given role. Used to pass role based recipients to notifications in
+     * event parm2, because sysevent_email_action has no recipient_roles field.
+     *
+     * @param {string} roleName fully qualified role name
+     * @return {string} comma separated sys_user sys_ids, or ''
+     */
+    getRoleRecipients: function (roleName) {
+        if (!roleName) {
+            return '';
+        }
+        var userIds = [];
+        try {
+            var gr = new GlideRecord('sys_user_has_role');
+            gr.addQuery('role.name', roleName);
+            gr.addQuery('user.active', true);
+            gr.query();
+            while (gr.next()) {
+                var userId = gr.getValue('user');
+                if (userId && userIds.indexOf(userId) < 0) {
+                    userIds.push(userId);
+                }
+            }
+        } catch (e) {
+            gs.warn('AuditScoreUtil.getRoleRecipients could not read role holders for ' + roleName + ': ' + e);
+            return '';
+        }
+        return userIds.join(',');
+    },
+
+    type: 'AuditScoreUtil'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 05:22:06</sys_created_on>
+        <sys_id>44e7cb62925f4d3782e1b27cd3fc111c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>AuditScoreUtil</sys_name>
+        <sys_package display_value="Automotive Dealer Audit and Monitoring" source="x_312586_automot_0">7a9393e783b857501197cc65eeaad38b</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Automotive Dealer Audit and Monitoring">7a9393e783b857501197cc65eeaad38b</sys_scope>
+        <sys_update_name>sys_script_include_44e7cb62925f4d3782e1b27cd3fc111c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 05:22:06</sys_updated_on>
+    </sys_script_include>
+</record_update>

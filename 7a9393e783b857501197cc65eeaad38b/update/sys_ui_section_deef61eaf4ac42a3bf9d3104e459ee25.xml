@@ -1,0 +1,449 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="Dealer Audit" section_id="deef61eaf4ac42a3bf9d3104e459ee25" sys_domain="global" table="x_312586_automot_0_audit" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:15</sys_created_on>
+            <sys_id>268f685ce19141fca79933e8ed4ef6cb</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Audit" display_value="Dealer Audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:15</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>number</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:15</sys_created_on>
+            <sys_id>7b2e4d04caf74396a26eba43c56b81d7</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Audit" display_value="Dealer Audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:15</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>dealer</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:15</sys_created_on>
+            <sys_id>f1ec75d41b674189b529a8b4973e262c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Audit" display_value="Dealer Audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:15</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>template</element>
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:15</sys_created_on>
+            <sys_id>308e4c1e3f4e40cdaf59e036b168ce24</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Audit" display_value="Dealer Audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:15</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>audit_type</element>
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:15</sys_created_on>
+            <sys_id>f7dd0167e93147e1b313bab74f3c1837</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Audit" display_value="Dealer Audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:15</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>state</element>
+            <position>5</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:15</sys_created_on>
+            <sys_id>5e15cb287afd4c3cb4afbb804566b900</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Audit" display_value="Dealer Audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:15</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>lead_auditor</element>
+            <position>6</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:15</sys_created_on>
+            <sys_id>f5162643db3f4c63908debb930e6b39f</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Audit" display_value="Dealer Audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:15</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>reviewed_by</element>
+            <position>7</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:15</sys_created_on>
+            <sys_id>d2abef7ba1c34b19957bcf06e90e4d5d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Audit" display_value="Dealer Audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:15</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>8</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:15</sys_created_on>
+            <sys_id>348014903a034cd78a5742d07b9d743d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Audit" display_value="Dealer Audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:15</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>scheduled_date</element>
+            <position>9</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:15</sys_created_on>
+            <sys_id>7d8d726f6dce4522b776c13d69376054</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Audit" display_value="Dealer Audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:15</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>start_date</element>
+            <position>10</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:15</sys_created_on>
+            <sys_id>a1fc3f1d996040f1adff578331cb4f42</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Audit" display_value="Dealer Audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:15</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>end_date</element>
+            <position>11</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:15</sys_created_on>
+            <sys_id>eadd517a4fef41528a6adb738504c3fe</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Audit" display_value="Dealer Audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:15</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>review_date</element>
+            <position>12</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:15</sys_created_on>
+            <sys_id>958b2f19087a4439b031d6494fc68f85</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Audit" display_value="Dealer Audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:15</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>result</element>
+            <position>13</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:15</sys_created_on>
+            <sys_id>3f317bc844f6489b92c2b0e29d6e60b3</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Audit" display_value="Dealer Audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:15</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>score</element>
+            <position>14</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:15</sys_created_on>
+            <sys_id>3946758cc8654a719a23e19a79c0970d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Audit" display_value="Dealer Audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:15</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>findings_count</element>
+            <position>15</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:15</sys_created_on>
+            <sys_id>0e4c5185c24341be85a5288e4d21dc8c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Audit" display_value="Dealer Audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:15</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>16</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:15</sys_created_on>
+            <sys_id>c57f56f84f1147039149493d4fb65e93</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Audit" display_value="Dealer Audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:15</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>17</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:15</sys_created_on>
+            <sys_id>ccf26a36857e4ba6803eadbc659fdda4</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Audit" display_value="Dealer Audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:15</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>total_items</element>
+            <position>18</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:15</sys_created_on>
+            <sys_id>189dc87a476e4c438be77ae3b6b83eef</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Audit" display_value="Dealer Audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:15</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>items_passed</element>
+            <position>19</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:15</sys_created_on>
+            <sys_id>c0d45da464e34e958fbe1bedc3d38350</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Audit" display_value="Dealer Audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:15</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>items_failed</element>
+            <position>20</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:15</sys_created_on>
+            <sys_id>b35a1dadfb09491aab33ec7c9a6ab46c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Audit" display_value="Dealer Audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:15</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>21</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:15</sys_created_on>
+            <sys_id>dba4b98a6fbc4dc384e6d13b51c56fc1</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Audit" display_value="Dealer Audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:15</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>items_na</element>
+            <position>22</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:15</sys_created_on>
+            <sys_id>41be244c6fad47a4b75159bf57f7e545</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Audit" display_value="Dealer Audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:15</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>items_unanswered</element>
+            <position>23</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:15</sys_created_on>
+            <sys_id>6d5521656c7e4b44b42ef499359a9808</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Audit" display_value="Dealer Audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:15</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>critical_failures</element>
+            <position>24</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:15</sys_created_on>
+            <sys_id>11ba8cd956584cd7b87aa3d79c620d21</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Audit" display_value="Dealer Audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:15</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>25</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:15</sys_created_on>
+            <sys_id>89e4a9cd0cdc48ad90fa4f3095799a60</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Audit" display_value="Dealer Audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:15</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>audit_team</element>
+            <position>26</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:15</sys_created_on>
+            <sys_id>3fb831d8bf80405db1d31002ffab5248</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Audit" display_value="Dealer Audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:15</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>scope_summary</element>
+            <position>27</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:15</sys_created_on>
+            <sys_id>a3eed8ef82a8429096d8e487a47b4318</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Audit" display_value="Dealer Audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:15</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>executive_summary</element>
+            <position>28</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:15</sys_created_on>
+            <sys_id>6339fea884844dac89b07254403213d3</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Audit" display_value="Dealer Audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:15</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>comments</element>
+            <position>29</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:15</sys_created_on>
+            <sys_id>3e745e0b4c694d119e7cbce254adad29</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Audit" display_value="Dealer Audit" name="x_312586_automot_0_audit" sys_domain="global" view="Default view">deef61eaf4ac42a3bf9d3104e459ee25</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:15</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption>Dealer Audit</caption>
+            <header>false</header>
+            <name>x_312586_automot_0_audit</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:15</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>deef61eaf4ac42a3bf9d3104e459ee25</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_312586_automot_0_audit</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="Automotive Dealer Audit and Monitoring" source="x_312586_automot_0">7a9393e783b857501197cc65eeaad38b</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Automotive Dealer Audit and Monitoring">7a9393e783b857501197cc65eeaad38b</sys_scope>
+            <sys_update_name>sys_ui_section_deef61eaf4ac42a3bf9d3104e459ee25</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:15</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

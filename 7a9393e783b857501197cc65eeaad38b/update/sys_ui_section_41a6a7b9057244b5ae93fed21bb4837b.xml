@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="Dealer Compliance Metric" section_id="41a6a7b9057244b5ae93fed21bb4837b" sys_domain="global" table="x_312586_automot_0_metric" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:14</sys_created_on>
+            <sys_id>8ea31289059940cda014bb8983edf4c2</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Compliance Metric" display_value="Dealer Compliance Metric" name="x_312586_automot_0_metric" sys_domain="global" view="Default view">41a6a7b9057244b5ae93fed21bb4837b</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:14</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>dealer</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:14</sys_created_on>
+            <sys_id>b3d07813701a440c957c77e399214f03</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Compliance Metric" display_value="Dealer Compliance Metric" name="x_312586_automot_0_metric" sys_domain="global" view="Default view">41a6a7b9057244b5ae93fed21bb4837b</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:14</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>audit</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:14</sys_created_on>
+            <sys_id>c659662da52f45f28cab591f8eab4592</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Compliance Metric" display_value="Dealer Compliance Metric" name="x_312586_automot_0_metric" sys_domain="global" view="Default view">41a6a7b9057244b5ae93fed21bb4837b</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:14</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>metric</element>
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:14</sys_created_on>
+            <sys_id>a06d87ff943c49738c0f3c7b61230dab</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Compliance Metric" display_value="Dealer Compliance Metric" name="x_312586_automot_0_metric" sys_domain="global" view="Default view">41a6a7b9057244b5ae93fed21bb4837b</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:14</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>measurement_date</element>
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:14</sys_created_on>
+            <sys_id>df3cc255a8574b019498beabf872b227</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Compliance Metric" display_value="Dealer Compliance Metric" name="x_312586_automot_0_metric" sys_domain="global" view="Default view">41a6a7b9057244b5ae93fed21bb4837b</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:14</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>period_start</element>
+            <position>5</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:14</sys_created_on>
+            <sys_id>1414c695c61346d5933247f9665cc0e5</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Compliance Metric" display_value="Dealer Compliance Metric" name="x_312586_automot_0_metric" sys_domain="global" view="Default view">41a6a7b9057244b5ae93fed21bb4837b</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:14</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>period_end</element>
+            <position>6</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:14</sys_created_on>
+            <sys_id>874293043b2d47c49525f13a5f46c3a5</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Compliance Metric" display_value="Dealer Compliance Metric" name="x_312586_automot_0_metric" sys_domain="global" view="Default view">41a6a7b9057244b5ae93fed21bb4837b</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:14</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>7</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:14</sys_created_on>
+            <sys_id>811238254f484216a30b062585656716</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Compliance Metric" display_value="Dealer Compliance Metric" name="x_312586_automot_0_metric" sys_domain="global" view="Default view">41a6a7b9057244b5ae93fed21bb4837b</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:14</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>value</element>
+            <position>8</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:14</sys_created_on>
+            <sys_id>38e8126170604dad817a2ce26ab3b85c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Compliance Metric" display_value="Dealer Compliance Metric" name="x_312586_automot_0_metric" sys_domain="global" view="Default view">41a6a7b9057244b5ae93fed21bb4837b</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:14</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>target</element>
+            <position>9</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:14</sys_created_on>
+            <sys_id>b9c4a31fe1cf4624886bc4ac1c6e481f</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Compliance Metric" display_value="Dealer Compliance Metric" name="x_312586_automot_0_metric" sys_domain="global" view="Default view">41a6a7b9057244b5ae93fed21bb4837b</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:14</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>variance</element>
+            <position>10</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:14</sys_created_on>
+            <sys_id>4a69c2cbc2fc43539c03868add6a8235</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Compliance Metric" display_value="Dealer Compliance Metric" name="x_312586_automot_0_metric" sys_domain="global" view="Default view">41a6a7b9057244b5ae93fed21bb4837b</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:14</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>unit</element>
+            <position>11</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:14</sys_created_on>
+            <sys_id>c618109c27a640c5be1a1c068dcacb8f</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Compliance Metric" display_value="Dealer Compliance Metric" name="x_312586_automot_0_metric" sys_domain="global" view="Default view">41a6a7b9057244b5ae93fed21bb4837b</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:14</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>trend</element>
+            <position>12</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:14</sys_created_on>
+            <sys_id>9fe843fcddf443549ca7b6037c81b88f</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Compliance Metric" display_value="Dealer Compliance Metric" name="x_312586_automot_0_metric" sys_domain="global" view="Default view">41a6a7b9057244b5ae93fed21bb4837b</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:14</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>source</element>
+            <position>13</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:14</sys_created_on>
+            <sys_id>9dd2cee857e8440d995dc153ea4b37c3</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Compliance Metric" display_value="Dealer Compliance Metric" name="x_312586_automot_0_metric" sys_domain="global" view="Default view">41a6a7b9057244b5ae93fed21bb4837b</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:14</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>14</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:14</sys_created_on>
+            <sys_id>ccd2d4dd487b4a5e93d579f7b3bc9e35</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Compliance Metric" display_value="Dealer Compliance Metric" name="x_312586_automot_0_metric" sys_domain="global" view="Default view">41a6a7b9057244b5ae93fed21bb4837b</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:14</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>comments</element>
+            <position>15</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:14</sys_created_on>
+            <sys_id>3f1a343bb6014ec59460e05979966487</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Dealer Compliance Metric" display_value="Dealer Compliance Metric" name="x_312586_automot_0_metric" sys_domain="global" view="Default view">41a6a7b9057244b5ae93fed21bb4837b</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:14</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption>Dealer Compliance Metric</caption>
+            <header>false</header>
+            <name>x_312586_automot_0_metric</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-03 05:22:14</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>41a6a7b9057244b5ae93fed21bb4837b</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_312586_automot_0_metric</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="Automotive Dealer Audit and Monitoring" source="x_312586_automot_0">7a9393e783b857501197cc65eeaad38b</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Automotive Dealer Audit and Monitoring">7a9393e783b857501197cc65eeaad38b</sys_scope>
+            <sys_update_name>sys_ui_section_41a6a7b9057244b5ae93fed21bb4837b</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-03 05:22:14</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

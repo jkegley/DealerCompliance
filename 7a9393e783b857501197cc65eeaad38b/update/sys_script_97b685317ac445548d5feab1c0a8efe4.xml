@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>false</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_312586_automot_0_audit</collection>
+        <condition/>
+        <description>Blocks invalid audit state transitions: In Progress without a template, Pending Review with unanswered responses, Completed from an invalid state or without a reviewer, and Cancelled from Completed.</description>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>Audit - validate state transitions</name>
+        <order>110</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[/**
+ * Business rule: Audit - validate state transitions
+ * Table: x_312586_automot_0_audit | before update | order 110
+ *
+ * Rejects invalid state transitions. Only runs when the state actually
+ * changes, so ordinary edits of an audit are never blocked.
+ */
+(function executeRule(current, previous /*null when async*/) {
+    var newState = current.getValue('state') || '';
+    var oldState = previous ? (previous.getValue('state') || '') : '';
+
+    if (newState === oldState) {
+        return;
+    }
+
+    // A move back into Draft is always allowed.
+    if (newState === 'draft') {
+        return;
+    }
+
+    // Cancelled is allowed from any state that is not already Completed.
+    if (newState === 'cancelled') {
+        if (oldState === 'completed') {
+            gs.addErrorMessage('A completed audit cannot be cancelled.');
+            current.setAbortAction(true);
+        }
+        return;
+    }
+
+    if (newState === 'in_progress' && !current.getValue('template')) {
+        gs.addErrorMessage('Select an audit checklist template before moving this audit to In Progress.');
+        current.setAbortAction(true);
+        return;
+    }
+
+    if (newState === 'pending_review') {
+        var unanswered = new GlideRecord('x_312586_automot_0_response');
+        unanswered.addQuery('audit', current.getUniqueValue());
+        unanswered.addQuery('answer', 'not_answered');
+        unanswered.setLimit(1);
+        unanswered.query();
+        if (unanswered.hasNext()) {
+            gs.addErrorMessage('Every checklist response must be answered before this audit can move to Pending Review.');
+            current.setAbortAction(true);
+            return;
+        }
+    }
+
+    if (newState === 'completed') {
+        if (oldState !== 'pending_review' && oldState !== 'in_progress') {
+            gs.addErrorMessage('An audit can only be completed from Pending Review or In Progress.');
+            current.setAbortAction(true);
+            return;
+        }
+        if (!current.getValue('reviewed_by')) {
+            gs.addErrorMessage('Reviewed by is required before this audit can be completed.');
+            current.setAbortAction(true);
+            return;
+        }
+    }
+})(current, previous);
+]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 05:22:05</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>97b685317ac445548d5feab1c0a8efe4</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Audit - validate state transitions</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Automotive Dealer Audit and Monitoring" source="x_312586_automot_0">7a9393e783b857501197cc65eeaad38b</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Automotive Dealer Audit and Monitoring">7a9393e783b857501197cc65eeaad38b</sys_scope>
+        <sys_update_name>sys_script_97b685317ac445548d5feab1c0a8efe4</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 05:22:05</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=97b685317ac445548d5feab1c0a8efe4"/>
+</record_update>

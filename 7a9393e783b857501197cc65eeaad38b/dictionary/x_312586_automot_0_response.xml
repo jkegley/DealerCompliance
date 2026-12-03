@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="d77a6960060e4a738fa011106524f4b0" label="Audit Checklist Response" name="x_312586_automot_0_response" type="collection">
+        <element default="1" label="Weight" name="weight" type="integer"/>
+        <element label="Evidence" max_length="4000" name="evidence" type="multi_two_lines"/>
+        <element label="Auditor Notes" max_length="4000" name="auditor_notes" type="multi_two_lines"/>
+        <element display="true" label="Question" max_length="1000" name="question" type="multi_two_lines"/>
+        <element label="Critical Item" name="critical" type="boolean"/>
+        <element default="not_answered" label="Answer" name="answer" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Not Answered" sequence="1" value="not_answered"/>
+                <element inactive_on_update="false" label="Fail" sequence="3" value="fail"/>
+                <element inactive_on_update="false" label="N/A" sequence="4" value="na"/>
+                <element inactive_on_update="false" label="Pass" sequence="2" value="pass"/>
+            </choice>
+        </element>
+        <element label="Section" max_length="100" name="section" type="string"/>
+        <element label="Template Item" name="template_item" reference="x_312586_automot_0_tpl_item" type="reference"/>
+        <element label="Order" name="item_order" type="integer"/>
+        <element label="Audit" mandatory="true" name="audit" reference="x_312586_automot_0_audit" reference_cascade_rule="delete" type="reference"/>
+        <element label="Score (1-5)" name="score_value" type="integer"/>
+        <index name="index">
+            <element name="audit"/>
+        </index>
+        <index name="index2">
+            <element name="template_item"/>
+        </index>
+    </element>
+</database>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="0dfe92ae01744123bdaf59d580177cf7" label="Audit Checklist Template" name="x_312586_automot_0_template" type="collection">
+        <element label="Template Code" max_length="40" name="template_code" type="string"/>
+        <element label="Description" max_length="4000" name="description" type="multi_two_lines"/>
+        <element default="80" label="Passing Score (%)" name="passing_score" type="decimal"/>
+        <element display="true" label="Name" mandatory="true" max_length="100" name="name" type="string"/>
+        <element default="1.0" label="Version" max_length="20" name="version" type="string"/>
+        <element label="Category" name="category" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Finance &amp; Insurance" sequence="2" value="finance_insurance"/>
+                <element inactive_on_update="false" label="Data Privacy" sequence="7" value="data_privacy"/>
+                <element inactive_on_update="false" label="Advertising &amp; Marketing" sequence="6" value="advertising"/>
+                <element inactive_on_update="false" label="Safety &amp; Recall" sequence="8" value="safety_recall"/>
+                <element inactive_on_update="false" label="Facility Standards" sequence="9" value="facility"/>
+                <element inactive_on_update="false" label="General Compliance" sequence="10" value="general"/>
+                <element inactive_on_update="false" label="Service Quality" sequence="4" value="service_quality"/>
+                <element inactive_on_update="false" label="Inventory &amp; Floor Plan" sequence="5" value="inventory"/>
+                <element inactive_on_update="false" label="Warranty Claims" sequence="3" value="warranty_claims"/>
+                <element inactive_on_update="false" label="Sales Practices" sequence="1" value="sales_practices"/>
+            </choice>
+        </element>
+        <element label="Owner" name="owner" reference="sys_user" type="reference"/>
+        <element default="true" label="Active" name="active" type="boolean"/>
+        <index name="index">
+            <element name="owner"/>
+        </index>
+    </element>
+</database>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="6418116b1d9c477881b6e0370485b056" label="Dealer" name="x_312586_automot_0_dealer" type="collection">
+        <element default="medium" hint="Derived from the latest compliance score and open finding profile. Tick Risk Tier Manually Set to pin this value and stop it being recalculated." label="Risk Tier" name="risk_tier" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Critical" sequence="4" value="critical"/>
+                <element inactive_on_update="false" label="Medium" sequence="2" value="medium"/>
+                <element inactive_on_update="false" label="Low" sequence="1" value="low"/>
+                <element inactive_on_update="false" label="High" sequence="3" value="high"/>
+            </choice>
+        </element>
+        <element label="Dealer Code" max_length="40" name="dealer_code" type="string"/>
+        <element label="Street" max_length="255" name="street" type="string"/>
+        <element label="Franchise Brand" name="franchise_brand" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Ford" sequence="3" value="ford"/>
+                <element inactive_on_update="false" label="Kia" sequence="8" value="kia"/>
+                <element inactive_on_update="false" label="Nissan" sequence="6" value="nissan"/>
+                <element inactive_on_update="false" label="Toyota" sequence="1" value="toyota"/>
+                <element inactive_on_update="false" label="Independent" sequence="13" value="independent"/>
+                <element inactive_on_update="false" label="Honda" sequence="2" value="honda"/>
+                <element inactive_on_update="false" label="Hyundai" sequence="7" value="hyundai"/>
+                <element inactive_on_update="false" label="Other" sequence="14" value="other"/>
+                <element inactive_on_update="false" label="BMW" sequence="9" value="bmw"/>
+                <element inactive_on_update="false" label="Tesla" sequence="12" value="tesla"/>
+                <element inactive_on_update="false" label="Mercedes-Benz" sequence="10" value="mercedes"/>
+                <element inactive_on_update="false" label="Volkswagen" sequence="11" value="volkswagen"/>
+                <element inactive_on_update="false" label="Stellantis" sequence="5" value="stellantis"/>
+                <element inactive_on_update="false" label="General Motors" sequence="4" value="gm"/>
+            </choice>
+        </element>
+        <element label="State/Province" max_length="60" name="state_province" type="string"/>
+        <element label="Last Audit Date" name="last_audit_date" read_only="true" read_only_option="instance_configured" type="glide_date"/>
+        <element label="Notes" max_length="4000" name="notes" type="multi_two_lines"/>
+        <element label="City" max_length="60" name="city" type="string"/>
+        <element label="Account Manager" name="account_manager" reference="sys_user" type="reference"/>
+        <element default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" read_only="true" read_only_option="instance_configured" type="string"/>
+        <element hint="Latest overall audit score (0-100)." label="Compliance Score" name="compliance_score" read_only="true" read_only_option="instance_configured" type="decimal"/>
+        <element label="Website" max_length="1024" name="website" type="url"/>
+        <element default="0" label="Audit Count" name="audit_count" read_only="true" read_only_option="instance_configured" type="integer"/>
+        <element label="Dealer Type" name="dealer_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Service Only" sequence="4" value="service_only"/>
+                <element inactive_on_update="false" label="New Vehicle" sequence="1" value="new_vehicle"/>
+                <element inactive_on_update="false" label="New and Used" sequence="3" value="both"/>
+                <element inactive_on_update="false" label="Used Vehicle" sequence="2" value="used_vehicle"/>
+                <element inactive_on_update="false" label="Parts Only" sequence="5" value="parts_only"/>
+            </choice>
+        </element>
+        <element display="true" label="Dealer Name" mandatory="true" max_length="100" name="dealer_name" type="string"/>
+        <element label="Email" max_length="100" name="email" type="email"/>
+        <element label="Onboarding Date" name="onboarding_date" type="glide_date"/>
+        <element default="0" label="Open Findings" name="open_findings" read_only="true" read_only_option="instance_configured" type="integer"/>
+        <element hint="When ticked, the risk tier is left exactly as entered and is never recalculated by the audit automation." label="Risk Tier Manually Set" name="risk_tier_manual" type="boolean"/>
+        <element label="Primary Contact" name="primary_contact" reference="sys_user" type="reference"/>
+        <element label="Postal Code" max_length="20" name="postal_code" type="string"/>
+        <element default="active" label="Status" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Prospect" sequence="1" value="prospect"/>
+                <element inactive_on_update="false" label="Terminated" sequence="4" value="terminated"/>
+                <element inactive_on_update="false" label="Active" sequence="2" value="active"/>
+                <element inactive_on_update="false" label="Suspended" sequence="3" value="suspended"/>
+            </choice>
+        </element>
+        <element label="Phone" max_length="40" name="phone" type="string"/>
+        <element label="Country" max_length="60" name="country" type="string"/>
+        <element default="0" label="Critical Findings" name="critical_findings" read_only="true" read_only_option="instance_configured" type="integer"/>
+        <element label="Next Audit Due" name="next_audit_due" type="glide_date"/>
+        <index name="index">
+            <element name="account_manager"/>
+        </index>
+        <index name="index2">
+            <element name="primary_contact"/>
+        </index>
+    </element>
+</database>

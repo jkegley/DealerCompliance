@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="d90bfc1bcb7f49e482c90694189fc47a" label="Dealer Audit" name="x_312586_automot_0_audit" type="collection">
+        <element default="0" label="Items Failed" name="items_failed" read_only="true" read_only_option="instance_configured" type="integer"/>
+        <element default="0" label="Total Items" name="total_items" read_only="true" read_only_option="instance_configured" type="integer"/>
+        <element label="Scheduled Date" name="scheduled_date" type="glide_date"/>
+        <element default="0" label="Findings Count" name="findings_count" read_only="true" read_only_option="instance_configured" type="integer"/>
+        <element label="Review Date" name="review_date" type="glide_date_time"/>
+        <element default="not_rated" label="Result" name="result" read_only="true" read_only_option="instance_configured" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Fail" sequence="4" value="fail"/>
+                <element inactive_on_update="false" label="Pass" sequence="2" value="pass"/>
+                <element inactive_on_update="false" label="Pass with Conditions" sequence="3" value="pass_with_conditions"/>
+                <element inactive_on_update="false" label="Not Rated" sequence="1" value="not_rated"/>
+            </choice>
+        </element>
+        <element label="Start Date" name="start_date" type="glide_date_time"/>
+        <element label="Template" name="template" reference="x_312586_automot_0_template" type="reference"/>
+        <element default="0" label="Items Passed" name="items_passed" read_only="true" read_only_option="instance_configured" type="integer"/>
+        <element label="Executive Summary" max_length="4000" name="executive_summary" type="multi_two_lines"/>
+        <element label="Scope Summary" max_length="4000" name="scope_summary" type="multi_two_lines"/>
+        <element default="draft" label="State" name="state" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Completed" sequence="5" value="completed"/>
+                <element inactive_on_update="false" label="Cancelled" sequence="6" value="cancelled"/>
+                <element inactive_on_update="false" label="In Progress" sequence="3" value="in_progress"/>
+                <element inactive_on_update="false" label="Draft" sequence="1" value="draft"/>
+                <element inactive_on_update="false" label="Scheduled" sequence="2" value="scheduled"/>
+                <element inactive_on_update="false" label="Pending Review" sequence="4" value="pending_review"/>
+            </choice>
+        </element>
+        <element default="scheduled" label="Audit Type" name="audit_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Annual Review" sequence="2" value="annual_review"/>
+                <element inactive_on_update="false" label="Scheduled" sequence="1" value="scheduled"/>
+                <element inactive_on_update="false" label="Follow-up" sequence="3" value="follow_up"/>
+                <element inactive_on_update="false" label="Self Assessment" sequence="5" value="self_assessment"/>
+                <element inactive_on_update="false" label="For Cause" sequence="4" value="for_cause"/>
+            </choice>
+        </element>
+        <element default="0" label="Items N/A" name="items_na" read_only="true" read_only_option="instance_configured" type="integer"/>
+        <element label="Reviewed By" name="reviewed_by" reference="sys_user" type="reference"/>
+        <element default="javascript:global.getNextObjNumberPadded();" display="true" label="Number" max_length="40" name="number" read_only="true" read_only_option="instance_configured" type="string"/>
+        <element label="Lead Auditor" name="lead_auditor" reference="sys_user" type="reference"/>
+        <element label="Audit Team" name="audit_team" reference="sys_user" type="glide_list"/>
+        <element default="0" label="Critical Failures" name="critical_failures" read_only="true" read_only_option="instance_configured" type="integer"/>
+        <element label="Score (%)" name="score" read_only="true" read_only_option="instance_configured" type="decimal"/>
+        <element label="End Date" name="end_date" type="glide_date_time"/>
+        <element label="Dealer" mandatory="true" name="dealer" reference="x_312586_automot_0_dealer" type="reference"/>
+        <element default="0" label="Items Unanswered" name="items_unanswered" read_only="true" read_only_option="instance_configured" type="integer"/>
+        <element label="Comments" name="comments" type="journal_input"/>
+        <index name="index">
+            <element name="dealer"/>
+        </index>
+        <index name="index2">
+            <element name="lead_auditor"/>
+        </index>
+        <index name="index3">
+            <element name="reviewed_by"/>
+        </index>
+        <index name="index4">
+            <element name="template"/>
+        </index>
+    </element>
+</database>

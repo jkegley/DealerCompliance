@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysevent_register">
+    <sysevent_register action="INSERT_OR_UPDATE">
+        <caller_access/>
+        <derived_priority>100</derived_priority>
+        <description>Fired for a dealer whose next audit due date is in the past.</description>
+        <event_name>x_312586_automot_0.audit.overdue</event_name>
+        <fired_by>Scheduled Job: Dealer Audit - Daily Compliance Monitoring</fired_by>
+        <priority>100</priority>
+        <queue/>
+        <suffix>audit.overdue</suffix>
+        <sys_class_name>sysevent_register</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 05:22:19</sys_created_on>
+        <sys_id>cc21d9e65be24360b19dbb014cbc7a34</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_312586_automot_0.audit.overdue</sys_name>
+        <sys_package display_value="Automotive Dealer Audit and Monitoring" source="x_312586_automot_0">7a9393e783b857501197cc65eeaad38b</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Automotive Dealer Audit and Monitoring">7a9393e783b857501197cc65eeaad38b</sys_scope>
+        <sys_update_name>sysevent_register_cc21d9e65be24360b19dbb014cbc7a34</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 05:22:19</sys_updated_on>
+        <table>x_312586_automot_0_dealer</table>
+    </sysevent_register>
+</record_update>

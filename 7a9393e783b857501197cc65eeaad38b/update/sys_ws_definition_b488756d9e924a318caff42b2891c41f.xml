@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_definition">
+    <sys_ws_definition action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <base_uri>/api/x_312586_automot_0/dealer_audit</base_uri>
+        <consumes>application/json</consumes>
+        <consumes_customized>true</consumes_customized>
+        <default_version>No active default version</default_version>
+        <doc_link/>
+        <enforce_acl>5d75e5a9368b41ae91ca835ebc90a521</enforce_acl>
+        <is_versioned>false</is_versioned>
+        <name>Dealer Audit API</name>
+        <namespace>x_312586_automot_0</namespace>
+        <produces>application/json</produces>
+        <produces_customized>true</produces_customized>
+        <service_id>dealer_audit</service_id>
+        <short_description>Read-only aggregates for the dealer compliance dashboard.</short_description>
+        <sys_class_name>sys_ws_definition</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 05:22:18</sys_created_on>
+        <sys_id>b488756d9e924a318caff42b2891c41f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Dealer Audit API</sys_name>
+        <sys_package display_value="Automotive Dealer Audit and Monitoring" source="x_312586_automot_0">7a9393e783b857501197cc65eeaad38b</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Automotive Dealer Audit and Monitoring">7a9393e783b857501197cc65eeaad38b</sys_scope>
+        <sys_update_name>sys_ws_definition_b488756d9e924a318caff42b2891c41f</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 05:22:18</sys_updated_on>
+    </sys_ws_definition>
+</record_update>

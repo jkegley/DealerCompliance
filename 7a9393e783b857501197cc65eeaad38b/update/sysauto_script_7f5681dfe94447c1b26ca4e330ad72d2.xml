@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysauto_script">
+    <sysauto_script action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <advanced>false</advanced>
+        <business_calendar/>
+        <condition/>
+        <conditional>false</conditional>
+        <entered_run_end/>
+        <entered_run_start/>
+        <entered_time>1970-01-01 02:00:00</entered_time>
+        <max_drift/>
+        <name>Dealer Audit - Daily Compliance Monitoring</name>
+        <offset/>
+        <offset_type>0</offset_type>
+        <repeat_every/>
+        <run_as/>
+        <run_as_tz/>
+        <run_dayofmonth>1</run_dayofmonth>
+        <run_dayofweek>1</run_dayofweek>
+        <run_daysofweek/>
+        <run_end/>
+        <run_month/>
+        <run_period/>
+        <run_start/>
+        <run_time>1970-01-01 02:00:00</run_time>
+        <run_type>daily</run_type>
+        <run_weekinmonth/>
+        <script><![CDATA[/**
+ * Scheduled script execution: Dealer Audit - Daily Compliance Monitoring
+ * Runs daily at 02:00.
+ *
+ * - refreshes days_to_expiration / status on every dealer license
+ * - fires x_312586_automot_0.license.expiring for licenses due within 60 days
+ * - refreshes days_open on every non closed finding
+ * - fires x_312586_automot_0.finding.overdue for findings past their due date
+ * - fires x_312586_automot_0.audit.overdue for dealers past next_audit_due
+ * - rolls up every active dealer scorecard
+ */
+(function runDailyComplianceMonitoring() {
+    var util = new AuditScoreUtil();
+    var managers = util.getRoleRecipients('x_312586_automot_0.dealer_audit_manager');
+
+    var todayValue = new GlideDate().getValue();
+    var todayDateTime = new GlideDateTime(todayValue + ' 00:00:00');
+
+    var licensesRefreshed = 0;
+    var licensesExpiring = 0;
+    var findingsRefreshed = 0;
+    var findingsOverdue = 0;
+    var auditsOverdue = 0;
+    var dealersRolledUp = 0;
+
+    /* ---------------- licenses ---------------- */
+    var license = new GlideRecord('x_312586_automot_0_license');
+    license.addNotNullQuery('expiration_date');
+    license.query();
+    while (license.next()) {
+        var expires = new GlideDateTime(license.getValue('expiration_date') + ' 00:00:00');
+        var daysToExpiration = Math.round(GlideDateTime.subtract(todayDateTime, expires).getNumericValue() / 86400000);
+        var licenseStatus = license.getValue('status') || '';
+
+        license.setValue('days_to_expiration', daysToExpiration);
+        if (licenseStatus !== 'revoked' && licenseStatus !== 'pending') {
+            if (daysToExpiration < 0) {
+                license.setValue('status', 'expired');
+            } else if (daysToExpiration <= 60) {
+                license.setValue('status', 'expiring_soon');
+            } else {
+                license.setValue('status', 'active');
+            }
+        }
+        license.setWorkflow(false);
+        license.update();
+        licensesRefreshed++;
+
+        if (licenseStatus !== 'revoked' && daysToExpiration >= 0 && daysToExpiration <= 60) {
+            gs.eventQueue('x_312586_automot_0.license.expiring', license, '' + daysToExpiration, managers);
+            licensesExpiring++;
+        }
+    }
+
+    /* ---------------- findings ---------------- */
+    var finding = new GlideRecord('x_312586_automot_0_finding');
+    finding.addQuery('state', 'NOT IN', 'closed_resolved,closed_accepted,closed_false_positive');
+    finding.query();
+    while (finding.next()) {
+        var identifiedDate = finding.getValue('identified_date');
+        if (identifiedDate) {
+            var start = new GlideDateTime(identifiedDate + ' 00:00:00');
+            var daysOpen = Math.floor(GlideDateTime.subtract(start, new GlideDateTime()).getNumericValue() / 86400000);
+            if (daysOpen < 0) {
+                daysOpen = 0;
+            }
+            finding.setValue('days_open', daysOpen);
+            finding.setWorkflow(false);
+            finding.update();
+            findingsRefreshed++;
+        }
+
+        var dueDate = finding.getValue('due_date');
+        if (dueDate && dueDate < todayValue) {
+            gs.eventQueue('x_312586_automot_0.finding.overdue', finding, finding.getValue('assigned_to') || '', managers);
+            findingsOverdue++;
+        }
+    }
+
+    /* ---------------- dealers ---------------- */
+    var dealer = new GlideRecord('x_312586_automot_0_dealer');
+    dealer.addQuery('status', 'active');
+    dealer.query();
+    while (dealer.next()) {
+        var nextAuditDue = dealer.getValue('next_audit_due');
+        if (nextAuditDue && nextAuditDue < todayValue) {
+            gs.eventQueue('x_312586_automot_0.audit.overdue', dealer, nextAuditDue, managers);
+            auditsOverdue++;
+        }
+        if (util.rollupDealer(dealer.getUniqueValue())) {
+            dealersRolledUp++;
+        }
+    }
+
+    gs.info('Dealer Audit daily compliance monitoring: ' + licensesRefreshed + ' license(s) refreshed, ' +
+        licensesExpiring + ' expiring, ' + findingsRefreshed + ' finding(s) refreshed, ' +
+        findingsOverdue + ' overdue, ' + auditsOverdue + ' overdue audit notification(s), ' +
+        dealersRolledUp + ' dealer(s) rolled up.');
+})();
+]]></script>
+        <sys_class_name>sysauto_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-03 05:22:18</sys_created_on>
+        <sys_id>7f5681dfe94447c1b26ca4e330ad72d2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Dealer Audit - Daily Compliance Monitoring</sys_name>
+        <sys_package display_value="Automotive Dealer Audit and Monitoring" source="x_312586_automot_0">7a9393e783b857501197cc65eeaad38b</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Automotive Dealer Audit and Monitoring">7a9393e783b857501197cc65eeaad38b</sys_scope>
+        <sys_update_name>sysauto_script_7f5681dfe94447c1b26ca4e330ad72d2</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-03 05:22:18</sys_updated_on>
+        <time_zone/>
+        <upgrade_safe>false</upgrade_safe>
+    </sysauto_script>
+</record_update>
