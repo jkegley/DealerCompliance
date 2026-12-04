@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Reference manual
+    url: https://github.com/jkegley/DealerCompliance/blob/main/docs/manual.md
+    about: Data model, scoring, risk tiers, automation, security model and known limitations.

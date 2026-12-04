@@ -1,0 +1,25 @@
+name: Feature request
+description: Suggest an improvement or a new audit use case
+labels: [enhancement]
+body:
+  - type: textarea
+    id: process
+    attributes:
+      label: What audit or compliance process is this for?
+      description: For example, sales practices, F&I, advertising or licensing audits. Who audits, and who remediates?
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's missing or hard today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like to happen?
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Workarounds you've tried

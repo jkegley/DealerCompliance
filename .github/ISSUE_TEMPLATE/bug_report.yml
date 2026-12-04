@@ -1,0 +1,58 @@
+name: Bug report
+description: Something in Dealer Audit & Monitoring isn't working as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please remove instance URLs, credentials and real dealer data before submitting.
+        For security issues, use **Security → Report a vulnerability** instead of a public issue.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: The records and states involved and the role of the user. For scoring problems, list each checklist item's weight, criticality and answer.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Audit scoring or result
+        - Findings
+        - Dealer rollup or risk tier
+        - Licence tracking
+        - Notifications or scheduled jobs
+        - Compliance dashboard
+        - Forms, lists or UI actions
+        - Roles and access
+        - Install or import
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: release
+    attributes:
+      label: ServiceNow release
+      placeholder: e.g. Zurich Patch 2
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      placeholder: e.g. 1.0.0
+  - type: textarea
+    id: logs
+    attributes:
+      label: System Log lines
+      description: Any related lines, such as those mentioning `AuditScoreUtil`, `dealer_audit/dashboard` or `Dealer Audit`.
+      render: text
