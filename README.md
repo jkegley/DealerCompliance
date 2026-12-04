@@ -2,11 +2,12 @@
 
 **Run consistent, evidence-backed compliance audits across your dealer network, and see which dealers need attention before a licence lapses or a finding goes stale.**
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Version](https://img.shields.io/badge/version-1.0.0-informational)
 ![ServiceNow scoped app](https://img.shields.io/badge/ServiceNow-scoped%20app-62d84e)
 ![Built with Fluent](https://img.shields.io/badge/built%20with-ServiceNow%20SDK-0f766e)
 
-[Website](https://jkegley.github.io/DealerCompliance/) · [Reference manual](docs/manual.md) · [Data model](docs/manual.md#data-model) · [Scoring engine](docs/manual.md#scoring-engine) · [Known limitations](docs/manual.md#known-limitations)
+[Website](https://jkegley.github.io/DealerCompliance/) · [Reference manual](docs/manual.md) · [Data model](docs/manual.md#data-model) · [Scoring engine](docs/manual.md#scoring-engine) · [Known limitations](docs/manual.md#known-limitations) · [Changelog](CHANGELOG.md)
 
 ---
 
@@ -88,3 +89,11 @@ Dealer Audit & Monitoring is at version 1.0.0. Next on the list: notifications w
 ## How it was built
 
 The app was generated with a ServiceNow build agent using the [ServiceNow SDK](https://www.servicenow.com/docs/bundle/zurich-application-development/page/build/servicenow-sdk/concept/servicenow-sdk.html) (Fluent), so all of its metadata was declared as code. This repository holds the instance's source-control export, which is what Studio imports.
+
+## Contributing
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE) © 2026 Jake Kegley
