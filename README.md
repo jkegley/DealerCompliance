@@ -6,7 +6,7 @@
 ![ServiceNow scoped app](https://img.shields.io/badge/ServiceNow-scoped%20app-62d84e)
 ![Built with Fluent](https://img.shields.io/badge/built%20with-ServiceNow%20SDK-0f766e)
 
-[Reference manual](docs/manual.md) · [Data model](docs/manual.md#data-model) · [Scoring engine](docs/manual.md#scoring-engine) · [Known limitations](docs/manual.md#known-limitations)
+[Website](https://jkegley.github.io/DealerCompliance/) · [Reference manual](docs/manual.md) · [Data model](docs/manual.md#data-model) · [Scoring engine](docs/manual.md#scoring-engine) · [Known limitations](docs/manual.md#known-limitations)
 
 ---
 
