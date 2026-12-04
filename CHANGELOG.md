@@ -6,7 +6,7 @@ Notable changes to Dealer Audit & Monitoring are recorded here. The format follo
 
 ### Added
 
-- MIT license, contributing guide and changelog
+- MIT license, contributing guide, changelog, security policy and issue and PR templates
 - Project landing page in `docs/` for GitHub Pages
 - Install instructions in the README
 

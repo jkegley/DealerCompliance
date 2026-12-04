@@ -4,8 +4,8 @@ Thanks for your interest. Issues, ideas and pull requests are all welcome.
 
 ## Ways to help
 
-- **Report a bug.** Open an issue and include your ServiceNow release (for example, Zurich), the table, form or audit state involved, and any relevant System Log lines. For scoring problems, list each checklist item's weight, criticality and answer so the result can be reproduced.
-- **Suggest a feature.** Open an issue and describe how your dealer network runs audits today. Real compliance processes shape the roadmap.
+- **Report a bug.** Open an issue with the bug template. Include your ServiceNow release (for example, Zurich), the table, form or audit state involved, and any relevant System Log lines. For scoring problems, list each checklist item's weight, criticality and answer so the result can be reproduced.
+- **Suggest a feature.** Open an issue with the feature template and describe how your dealer network runs audits today. Real compliance processes shape the roadmap.
 - **Share a checklist template.** Well-weighted templates for common audit types (sales practices, F&I, advertising, licensing, used-vehicle recalls) are the most reusable part of the app. Open an issue or PR with yours.
 - **Pick up a roadmap item.** See [Known limitations](docs/manual.md#known-limitations).
 
@@ -26,6 +26,7 @@ Don't hand-edit files under `7a9393e783b857501197cc65eeaad38b/`. They're generat
 - Don't weaken ACLs or the role hierarchy described in the [Security model](docs/manual.md#security-model) without explaining why in the PR.
 - Update `docs/manual.md` when behavior, fields or endpoints change, and add a line to `CHANGELOG.md`.
 - Never commit instance URLs, credentials or real dealer data.
+- Report security problems privately. See [SECURITY.md](SECURITY.md).
 
 ## Code of conduct
 
